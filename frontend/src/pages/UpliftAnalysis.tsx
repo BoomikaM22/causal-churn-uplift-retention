@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 const LINE_COLORS: Record<string, string> = {
   causal_forest_dml: '#2563eb',
-  uplift_random_forest: '#10b981',
-  x_learner: '#0ea5e9',
+  uplift_random_forest: '#22c55e',
+  x_learner: '#ec4899',
   t_learner: '#f59e0b',
   s_learner: '#8b5cf6',
   random_baseline: '#94a3b8',
@@ -35,29 +35,27 @@ export const UpliftAnalysis: React.FC = () => {
   if (!data) return <LoadingState label="Computing Qini curves, AUUC & Uplift@K..." />;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">Uplift Model Benchmarking</h2>
-          <p className="text-xs text-slate-500">
-            S-Learner, T-Learner, X-Learner, Uplift Random Forest &amp; CausalForestDML compared on Qini, AUUC &amp; DR Policy Value
-          </p>
-        </div>
-        <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs">
-          <button
-            onClick={() => setSplit('test')}
-            className={`rounded-full px-3.5 py-1.5 font-medium ${split === 'test' ? 'bg-[#2563eb] text-white' : 'text-[#475569]'}`}
-          >
-            Untouched Test Set (20%)
-          </button>
-          <button
-            onClick={() => setSplit('cv_oof')}
-            className={`rounded-full px-3.5 py-1.5 font-medium ${split === 'cv_oof' ? 'bg-[#2563eb] text-white' : 'text-[#475569]'}`}
-          >
-            5-Fold CV OOF (80%)
-          </button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Uplift Analysis"
+        subtitle="S-Learner, T-Learner, X-Learner, Uplift Random Forest & CausalForestDML benchmarked on Qini, AUUC & DR Policy Value"
+        rightSlot={
+          <div className="inline-flex rounded-xl border border-[#e5e7eb] bg-white p-1 text-xs">
+            <button
+              onClick={() => setSplit('test')}
+              className={`rounded-lg px-3 py-1.5 font-medium ${split === 'test' ? 'bg-[#141517] text-white' : 'text-[#4b5563]'}`}
+            >
+              Untouched Test Set (20%)
+            </button>
+            <button
+              onClick={() => setSplit('cv_oof')}
+              className={`rounded-lg px-3 py-1.5 font-medium ${split === 'cv_oof' ? 'bg-[#141517] text-white' : 'text-[#4b5563]'}`}
+            >
+              5-Fold CV OOF (80%)
+            </button>
+          </div>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <SectionCard title="Qini Curves (Incremental Retained Customers)" subtitle="Model ranking vs. random targeting baseline">

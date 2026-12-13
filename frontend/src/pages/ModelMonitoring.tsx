@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 export const ModelMonitoring: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -28,9 +28,14 @@ export const ModelMonitoring: React.FC = () => {
   const sum = mon.summary;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <PageHeader
+        title="Model Monitoring"
+        subtitle="Covariate PSI/KS drift, score distribution stability, and retraining diagnostics"
+        pills={[`Status: ${mon.retrain_status}`, `${data.live_inference_count} live inferences`]}
+      />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="Monitoring Health" value={mon.retrain_status} subtitle={mon.recommendations[0]} accent={mon.retrain_status === 'Healthy' ? 'emerald' : 'amber'} />
+        <KpiCard variant="featured" title="Monitoring Health" value={mon.retrain_status} subtitle={mon.recommendations[0]} />
         <KpiCard title="Prediction PSI (Dev vs Test)" value={sum.prediction_psi.toFixed(4)} subtitle="Threshold: < 0.10 stable" />
         <KpiCard title="CATE Uplift PSI" value={sum.uplift_psi.toFixed(4)} subtitle={`Treatment Rate: ${(sum.ref_treatment_rate * 100).toFixed(1)}% vs ${(sum.cur_treatment_rate * 100).toFixed(1)}%`} />
         <KpiCard title="Logged Live Predictions" value={String(data.live_inference_count)} subtitle={`Critical drift features: ${sum.critical_drift_features}`} />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Line, LineChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CheckCircle2, Play } from 'lucide-react';
 import { api } from '../api/client';
-import { ErrorState, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 export const ModelLaboratory: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -45,19 +45,19 @@ export const ModelLaboratory: React.FC = () => {
   if (!data) return <LoadingState label="Loading Model Laboratory..." />;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">Model Laboratory &amp; Version Registry</h2>
-          <p className="text-xs text-slate-500">{data.evaluation_note}</p>
-        </div>
-        <button
-          onClick={handleTrain}
-          className="inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#1d4ed8]"
-        >
-          <Play className="h-4 w-4" /> Trigger Retraining Pipeline
-        </button>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Model Laboratory"
+        subtitle={data.evaluation_note}
+        rightSlot={
+          <button
+            onClick={handleTrain}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#141517] px-4 py-2 text-xs font-medium text-white shadow-xs hover:bg-[#27292d]"
+          >
+            <Play className="h-3.5 w-3.5" /> Trigger Retraining Pipeline
+          </button>
+        }
+      />
 
       {trainMsg && (
         <div className="rounded-2xl border border-[#bfdbfe] bg-[#eef4ff] px-4 py-2.5 text-xs font-medium text-[#1d4ed8]">

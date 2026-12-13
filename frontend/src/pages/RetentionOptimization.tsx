@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, SEGMENT_BADGE, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, SEGMENT_BADGE, SectionCard } from '../components/ui';
 
 export const RetentionOptimization: React.FC = () => {
   const [budget, setBudget] = useState(5000);
@@ -46,7 +46,12 @@ export const RetentionOptimization: React.FC = () => {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <PageHeader
+        title="Retention Optimization"
+        subtitle="Budget-constrained prioritization by net expected value u(x)*LTV - cost"
+        pills={[`Budget $${budget.toLocaleString()}`, `Unit Cost $${cost}`]}
+      />
       <SectionCard title="Campaign Budget & Cost Policy Controls" subtitle="Prioritizes Persuadables by net expected value u(x)*LTV - cost; suppresses Sleeping Dogs">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div>
@@ -69,7 +74,7 @@ export const RetentionOptimization: React.FC = () => {
             </select>
           </div>
           <div className="flex items-end">
-            <button onClick={runOptimize} disabled={loading} className="w-full rounded-full bg-[#2563eb] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#1d4ed8] disabled:opacity-50">
+            <button onClick={runOptimize} disabled={loading} className="w-full rounded-xl bg-[#141517] px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-[#27292d] disabled:opacity-50">
               {loading ? 'Optimizing...' : 'Optimize Policy'}
             </button>
           </div>
@@ -79,7 +84,7 @@ export const RetentionOptimization: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard title="Targeted Customers" value={`${policies.causal_uplift.targeted_customers.toLocaleString()}`} subtitle={`${(policies.causal_uplift.target_fraction * 100).toFixed(1)}% of evaluated cohort`} accent="indigo" />
-        <KpiCard title="Est. Incremental Retained" value={`+${policies.causal_uplift.simulated_incremental_retained.toFixed(1)}`} subtitle={`vs +${policies.churn_risk.simulated_incremental_retained.toFixed(1)} churn-only`} accent="emerald" />
+        <KpiCard variant="featured" title="Est. Incremental Retained" value={`+${policies.causal_uplift.simulated_incremental_retained.toFixed(1)}`} subtitle={`vs +${policies.churn_risk.simulated_incremental_retained.toFixed(1)} churn-only`} />
         <KpiCard title="Simulated Revenue Protected" value={`$${policies.causal_uplift.simulated_revenue_protected.toLocaleString(undefined, { maximumFractionDigits: 0 })}`} subtitle={`Spend: $${policies.causal_uplift.campaign_cost.toLocaleString()}`} />
         <KpiCard title="Simulated Campaign ROI" value={`${policies.causal_uplift.simulated_roi_percent.toFixed(1)}%`} subtitle={`Net Value: $${policies.causal_uplift.simulated_net_business_value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`} accent="emerald" />
       </div>

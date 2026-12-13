@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { api } from '../api/client';
-import { ErrorState, LoadingState, RISK_BADGE, SEGMENT_BADGE, SectionCard } from '../components/ui';
+import { ErrorState, LoadingState, PageHeader, RISK_BADGE, SEGMENT_BADGE, SectionCard } from '../components/ui';
 
 export const CustomerAnalytics: React.FC = () => {
   const [customers, setCustomers] = useState<any>(null);
@@ -37,7 +37,12 @@ export const CustomerAnalytics: React.FC = () => {
   if (!customers) return <LoadingState label="Loading customer-level causal analytics..." />;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <PageHeader
+        title="Customer Analytics"
+        subtitle="Customer-level churn risk, CausalForestDML treatment effects, and four-quadrant segmentation"
+        pills={[`${customers.total.toLocaleString()} matching records`, `Filter: ${segment}`]}
+      />
       {/* Segment Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {segments.map((s) => (
@@ -47,8 +52,8 @@ export const CustomerAnalytics: React.FC = () => {
               setSegment(segment === s.segment ? 'All' : s.segment);
               setPage(1);
             }}
-            className={`glass-card rounded-[24px] p-4 text-left transition hover:border-[#9ed5cc] ${
-              segment === s.segment ? 'ring-2 ring-[#2563eb]' : ''
+            className={`zentra-card rounded-[20px] p-4 text-left transition hover:border-[#cbd5e1] ${
+              segment === s.segment ? 'ring-2 ring-[#141517]' : ''
             }`}
           >
             <div className="flex items-center justify-between">
@@ -80,7 +85,7 @@ export const CustomerAnalytics: React.FC = () => {
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (setPage(1), load())}
               placeholder="Search customer ID (e.g. 1042) and press Enter..."
-              className="w-full rounded-full border border-[#cbd5e1] bg-white py-2 pl-9 pr-3 text-sm focus:border-[#2563eb] focus:outline-none"
+              className="w-full rounded-xl border border-[#e5e7eb] bg-white py-2 pl-9 pr-3 text-sm focus:border-[#141517] focus:outline-none"
             />
           </div>
           <select

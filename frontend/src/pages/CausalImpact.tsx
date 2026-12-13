@@ -14,7 +14,7 @@ import {
   YAxis,
 } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 export const CausalImpact: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -43,13 +43,18 @@ export const CausalImpact: React.FC = () => {
   const research = data.research_experiments;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <PageHeader
+        title="Causal Impact Analysis"
+        subtitle="Cross-fitted CausalForestDML ATE/CATE, positivity balance, ablation, sensitivity & multi-seed stability"
+        pills={['cv = 5 Cross-Fitting', 'Doubly Robust DML']}
+      />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
-          title="Causal Forest ATE (Uplift)"
+          variant="featured"
+          title="Causal Forest ATE"
           value={`${cf.ate_uplift >= 0 ? '+' : ''}${(cf.ate_uplift * 100).toFixed(3)} pp`}
           subtitle={`95% CI: [${(cf.ate_uplift_ci_lower * 100).toFixed(3)}, ${(cf.ate_uplift_ci_upper * 100).toFixed(3)}] pp`}
-          accent="indigo"
         />
         <KpiCard
           title="CATE Heterogeneity (Std)"

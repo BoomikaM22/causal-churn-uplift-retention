@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Sparkles } from 'lucide-react';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, RISK_BADGE, SEGMENT_BADGE, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, RISK_BADGE, SEGMENT_BADGE, SectionCard } from '../components/ui';
 
 export const ChurnPrediction: React.FC = () => {
   const [customerId, setCustomerId] = useState<string>('1');
@@ -46,7 +46,12 @@ export const ChurnPrediction: React.FC = () => {
     : [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <PageHeader
+        title="Churn Prediction"
+        subtitle="Individual churn scoring, multi-model comparison, and causal treatment-effect estimation"
+        pills={['4 Churn Classifiers', 'CausalForestDML + SHAP']}
+      />
       <SectionCard
         title="Individual Churn & Treatment-Effect Predictor"
         subtitle="Score an existing customer or simulate modified PCA/Factor covariates in real time"
@@ -109,17 +114,17 @@ export const ChurnPrediction: React.FC = () => {
             <button
               onClick={() => runPrediction(false)}
               disabled={loading}
-              className="flex-1 rounded-full bg-[#2563eb] px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#1d4ed8] disabled:opacity-50"
+              className="flex-1 rounded-xl bg-[#141517] px-3 py-2 text-sm font-medium text-white shadow-xs hover:bg-[#27292d] disabled:opacity-50"
             >
               Score ID
             </button>
             <button
               onClick={() => runPrediction(true)}
               disabled={loading}
-              className="inline-flex items-center gap-1 rounded-full border border-[#bfdbfe] bg-[#eef4ff] px-3 py-2 text-sm font-medium text-[#1d4ed8] hover:bg-[#dbeafe] disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-sm font-medium text-[#111315] hover:bg-[#fafafa] disabled:opacity-50"
               title="Run with overrides"
             >
-              <Sparkles className="h-4 w-4" /> Test
+              <Sparkles className="h-4 w-4 text-[#2563eb]" /> Test
             </button>
           </div>
         </div>
@@ -135,7 +140,7 @@ export const ChurnPrediction: React.FC = () => {
               subtitle={`Best Model: ${result.best_churn_model}`}
               accent="amber"
             />
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="zentra-card rounded-[20px] p-5">
               <div className="text-xs font-medium uppercase tracking-wider text-slate-500">Risk &amp; Segment</div>
               <div className="mt-2 flex flex-wrap gap-2">
                 <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${RISK_BADGE[result.risk_tier] || ''}`}>
@@ -150,10 +155,10 @@ export const ChurnPrediction: React.FC = () => {
               </p>
             </div>
             <KpiCard
+              variant="featured"
               title="Retention Uplift (CATE)"
               value={`${result.causal_estimates.retention_uplift >= 0 ? '+' : ''}${(result.causal_estimates.retention_uplift * 100).toFixed(2)} pp`}
               subtitle={`95% CI: [${(result.causal_estimates.ci_lower * 100).toFixed(2)}, ${(result.causal_estimates.ci_upper * 100).toFixed(2)}] pp`}
-              accent="emerald"
             />
             <KpiCard
               title="Net Retention Value"

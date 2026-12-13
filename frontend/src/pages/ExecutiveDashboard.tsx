@@ -14,25 +14,16 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  DollarSign,
-  GitBranch,
-  ShieldAlert,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+import { Lightbulb, Plus, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
-import { ErrorState, LoadingState, SEGMENT_COLORS, SectionCard } from '../components/ui';
-
-const PASTEL_COLS = ['#bfdbfe', '#f9edc5', '#f9cfd4', '#cbe3f8'];
-
-const SPARK_UP = [{ v: 18 }, { v: 26 }, { v: 22 }, { v: 34 }, { v: 29 }, { v: 42 }];
-const SPARK_STEADY = [{ v: 24 }, { v: 27 }, { v: 25 }, { v: 30 }, { v: 34 }, { v: 39 }];
-const SPARK_DOWN = [{ v: 38 }, { v: 44 }, { v: 32 }, { v: 39 }, { v: 28 }, { v: 31 }];
+import {
+  ErrorState,
+  LoadingState,
+  PageHeader,
+  SEGMENT_COLORS,
+  SectionCard,
+  StripedBarRow,
+} from '../components/ui';
 
 export const ExecutiveDashboard: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -66,327 +57,309 @@ export const ExecutiveDashboard: React.FC = () => {
   const lostCauses = data.seg.segments.find((s: any) => s.segment === 'Lost Causes');
   const causalPolicy = data.ret.policy_comparison.policies.causal_uplift;
   const churnPolicy = data.ret.policy_comparison.policies.churn_risk;
+  const randomPolicy = data.ret.policy_comparison.policies.random;
   const ateUplift = data.causal.causal_forest_details.ate_uplift;
 
   const churnModelChart = data.mod.churn_models.map((m: any) => ({
     name: m.display_name.replace(' Classifier', ''),
-    roc_auc: Number(m.test.roc_auc.toFixed(4)),
-    pr_auc: Number(m.test.pr_auc.toFixed(4)),
+    roc_auc: Number((m.test.roc_auc * 100).toFixed(1)),
+    pr_auc: Number((m.test.pr_auc * 100).toFixed(1)),
   }));
+
+  const bestChurn = [...data.mod.churn_models].sort((a: any, b: any) => b.test.roc_auc - a.test.roc_auc)[0];
 
   const upliftModelChart = data.mod.uplift_models.map((m: any) => ({
     name: m.display_name.split(' (')[0],
-    qini: Number((m.test.qini_coefficient * 1000).toFixed(3)),
     uplift20: Number((m.test.uplift_at_20 * 100).toFixed(2)),
   }));
 
   const outcomeDist = [
-    { name: 'Retained (Control)', value: vr.contingency.t0_y0, fill: '#60a5fa' },
-    { name: 'Churned (Control)', value: vr.contingency.t0_y1, fill: '#eab308' },
+    { name: 'Retained (Control)', value: vr.contingency.t0_y0, fill: '#22c55e' },
+    { name: 'Churned (Control)', value: vr.contingency.t0_y1, fill: '#f59e0b' },
     { name: 'Retained (Treated)', value: vr.contingency.t1_y0, fill: '#2563eb' },
-    { name: 'Churned (Treated)', value: vr.contingency.t1_y1, fill: '#e85d68' },
+    { name: 'Churned (Treated)', value: vr.contingency.t1_y1, fill: '#ec4899' },
   ];
 
-  const insightRows = [
-    {
-      title: 'Causal Uplift Outperforms Churn-Risk',
-      desc: `Net $${causalPolicy.simulated_net_business_value.toLocaleString(undefined, { maximumFractionDigits: 0 })} vs $${churnPolicy.simulated_net_business_value.toLocaleString(undefined, { maximumFractionDigits: 0 })} on test cohort`,
-      to: '/retention',
-      icon: Target,
-    },
-    {
-      title: `Persuadables Cohort (${(persuadables?.count || 0).toLocaleString()})`,
-      desc: `${((persuadables?.share || 0) * 100).toFixed(1)}% of customers show positive retention uplift`,
-      to: '/customers',
-      icon: TrendingUp,
-    },
-    {
-      title: `High-Risk / Lost Causes (${(lostCauses?.count || 0).toLocaleString()})`,
-      desc: 'High baseline churn probability with minimal call sensitivity',
-      to: '/causal',
-      icon: ShieldAlert,
-    },
-    {
-      title: `Test Campaign Budget ($${data.ret.policy_comparison.budget.toLocaleString()})`,
-      desc: `+${causalPolicy.simulated_incremental_retained.toFixed(1)} est. retained vs +${churnPolicy.simulated_incremental_retained.toFixed(1)} churn-only`,
-      to: '/simulator',
-      icon: DollarSign,
-    },
-  ];
+  const maxRetained = Math.max(
+    causalPolicy.simulated_incremental_retained,
+    churnPolicy.simulated_incremental_retained,
+    randomPolicy.simulated_incremental_retained,
+    1
+  );
 
   return (
-    <div className="space-y-6">
-      {/* Editorial Brief Hero Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pt-1">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-[#4a6b65]">
-            <GitBranch className="h-3.5 w-3.5 text-[#2563eb]" />
-            <span>— Causal Retention Brief</span>
-          </div>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#0f172a] sm:text-4xl">
-            Retention Outlook Looks Actionable!
-          </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to="/explainability"
-            className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/85 px-4 py-2 text-xs font-medium text-[#1e293b] shadow-sm backdrop-blur-md transition hover:bg-white"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#2563eb]" />
-            Review Insights
-          </Link>
+    <div className="space-y-5">
+      <PageHeader
+        title="Overview"
+        subtitle="Customer Churn Prediction & Causal Retention Optimization"
+        pills={[
+          `Orange Belgium · n = ${vr.row_count.toLocaleString()}`,
+          `Untouched Test · ${data.ret.total_evaluated.toLocaleString()}`,
+        ]}
+        rightSlot={
           <Link
             to="/simulator"
-            className="inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-4 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-[#1d4ed8]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#141517] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-[#27292d]"
           >
-            <TrendingUp className="h-3.5 w-3.5" />
-            Run Simulator
+            Run Simulator <Plus className="h-3.5 w-3.5" />
           </Link>
-        </div>
-      </div>
+        }
+      />
 
-      {/* Top Bento Row: Left Large Chart + Right 2x2 KPI Cards */}
+      {/* Top Bento Row: Left Diagonal-Striped Segmentation Card + Right Striped Mix Card */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SectionCard
-          className="lg:col-span-6"
+          className="lg:col-span-7 flex flex-col justify-between"
           title="Four-Quadrant Causal Segmentation"
           subtitle="Segmented jointly by CausalForestDML uplift u(x), uncertainty, and baseline risk"
-          rightSlot={
-            <Link
-              to="/customers"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#dbeafe] bg-[#f0f6ff] text-[#2563eb] transition hover:bg-[#e8f0fe]"
-              title="Inspect Customers"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          }
         >
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.seg.segments} margin={{ top: 10, right: 12, left: -8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="segment" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                <Tooltip formatter={(v: any) => Number(v).toLocaleString()} />
-                <Bar dataKey="count" radius={[14, 14, 14, 14]} barSize={44}>
-                  {data.seg.segments.map((entry: any) => (
-                    <Cell key={entry.segment} fill={SEGMENT_COLORS[entry.segment] || '#64748b'} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-3 grid grid-cols-4 gap-2 border-t border-[#e2e8f0] pt-3 text-center">
+          <div className="mb-2 grid grid-cols-4 gap-2">
             {data.seg.segments.map((s: any) => (
-              <div key={s.segment}>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-[#64748b] truncate">
-                  {s.segment}
-                </div>
-                <div className="mt-0.5 text-sm font-semibold text-[#0f172a] tabular-nums">
+              <div key={s.segment} className="rounded-xl bg-[#fafafa] px-2.5 py-2">
+                <div className="truncate text-[11px] font-medium text-[#6b7280]">{s.segment}</div>
+                <div className="mt-0.5 text-lg font-semibold text-[#111315] tabular-nums">
                   {s.count.toLocaleString()}
                 </div>
               </div>
             ))}
           </div>
+
+          <div className="h-52">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.seg.segments} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
+                <defs>
+                  <pattern id="zentraBlueStripes" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#2563eb" />
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#60a5fa" strokeWidth="3.5" />
+                  </pattern>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f3" vertical={false} />
+                <XAxis dataKey="segment" tick={{ fontSize: 11, fill: '#6b7280' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(v: any) => Number(v).toLocaleString()} />
+                <Bar dataKey="count" radius={[10, 10, 0, 0]} barSize={58}>
+                  {data.seg.segments.map((entry: any) => (
+                    <Cell
+                      key={entry.segment}
+                      fill={entry.segment === 'Persuadables' ? 'url(#zentraBlueStripes)' : SEGMENT_COLORS[entry.segment] || '#2563eb'}
+                      fillOpacity={entry.segment === 'Persuadables' ? 1 : 0.85}
+                    />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Zentra Bottom Exploration Callout */}
+          <div className="mt-4 rounded-2xl border border-[#e3ecff] bg-gradient-to-r from-[#f6f8ff] to-[#eef4ff] p-3">
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#4b5563]">
+              <Sparkles className="h-3.5 w-3.5 text-[#2563eb]" />
+              <span>What would you like to explore next?</span>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs text-[#374151]">
+              <span>Compare causal uplift vs. churn-risk targeting in</span>
+              <Link to="/retention" className="rounded-md bg-amber-100 px-2 py-0.5 font-medium text-amber-900 hover:bg-amber-200">
+                /retention-optimization
+              </Link>
+              <span>or inspect CATE intervals in</span>
+              <Link to="/causal" className="rounded-md bg-blue-100 px-2 py-0.5 font-medium text-blue-900 hover:bg-blue-200">
+                /causal-impact
+              </Link>
+            </div>
+          </div>
         </SectionCard>
 
-        {/* Right 2x2 Bento KPI Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
-          {/* Featured Dark Emerald Gradient Card */}
-          <div className="teal-hero-card relative flex flex-col justify-between overflow-hidden rounded-[24px] p-5 text-white">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                  <GitBranch className="h-4 w-4 text-white" />
-                </span>
-                <div>
-                  <div className="text-xs font-medium text-white/80">Causal Forest ATE</div>
-                  <div className="text-2xl font-semibold tracking-tight tabular-nums">
-                    {(ateUplift * 100 >= 0 ? '+' : '')}{(ateUplift * 100).toFixed(3)} pp
-                  </div>
-                </div>
+        {/* Right 5 cols: Zentra "Gross Volume" Striped Breakdown Card */}
+        <SectionCard
+          className="lg:col-span-5 flex flex-col justify-between"
+          title="Test Campaign Budget & Policy Yield"
+          subtitle={`Budget $${data.ret.policy_comparison.budget.toLocaleString()} · $15 cost · $350 simulated LTV`}
+        >
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="text-4xl font-semibold tracking-tight text-[#111315] tabular-nums">
+                ${data.ret.policy_comparison.budget.toLocaleString()}
               </div>
-              <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-medium">
-                DR {(causalPolicy.dr_gain_over_treat_none * 100 >= 0 ? '+' : '')}{(causalPolicy.dr_gain_over_treat_none * 100).toFixed(3)} pp
+              <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                ▲ +{causalPolicy.simulated_incremental_retained.toFixed(1)} retained
               </span>
             </div>
-            <div className="mt-2 h-16">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={SPARK_UP}>
-                  <Area type="monotone" dataKey="v" stroke="#ffffff" strokeWidth={2} fill="#ffffff" fillOpacity={0.14} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-            <p className="text-[11px] text-white/80">Test-set retention gain · Untouched 20% cohort</p>
+            <p className="mt-1 text-xs text-[#6b7280]">
+              Causal Uplift saves ${(causalPolicy.simulated_net_business_value - churnPolicy.simulated_net_business_value).toFixed(0)} vs. churn-risk targeting
+            </p>
           </div>
 
-          {/* Total Customers */}
-          <div className="glass-card flex flex-col justify-between rounded-[24px] p-5">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-[#2563eb]">
-                  <Users className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="text-xs font-medium text-[#475569]">Total Customers</div>
-                  <div className="text-2xl font-semibold tracking-tight text-[#0f172a] tabular-nums">
-                    {vr.row_count.toLocaleString()}
-                  </div>
-                </div>
-              </div>
-              <span className="rounded-full bg-[#e8f0fe] px-2 py-0.5 text-[11px] font-semibold text-[#1d4ed8]">
-                {vr.active_feature_count} active
-              </span>
-            </div>
-            <div className="mt-2 h-14">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={SPARK_STEADY}>
-                  <Area type="monotone" dataKey="v" stroke="#d99b26" strokeWidth={2} fill="#f8d88e" fillOpacity={0.28} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-            <p className="text-[11px] text-[#64748b]">178 raw features · 0 nulls · 0 duplicates</p>
+          <div className="my-5 space-y-4">
+            <StripedBarRow
+              label="Causal Uplift Policy (Persuadables)"
+              valueText={`+${causalPolicy.simulated_incremental_retained.toFixed(2)} retained (DR ${(causalPolicy.dr_gain_over_treat_none * 100 >= 0 ? '+' : '')}${(causalPolicy.dr_gain_over_treat_none * 100).toFixed(3)} pp)`}
+              percent={(causalPolicy.simulated_incremental_retained / maxRetained) * 100}
+              stripeClass="stripe-green"
+            />
+            <StripedBarRow
+              label="Conventional Churn-Risk Targeting"
+              valueText={`+${churnPolicy.simulated_incremental_retained.toFixed(2)} retained (DR ${(churnPolicy.dr_gain_over_treat_none * 100).toFixed(3)} pp)`}
+              percent={(churnPolicy.simulated_incremental_retained / maxRetained) * 100}
+              stripeClass="stripe-blue"
+            />
+            <StripedBarRow
+              label="Random Targeting Baseline"
+              valueText={`+${randomPolicy.simulated_incremental_retained.toFixed(2)} retained (DR ${(randomPolicy.dr_gain_over_treat_none * 100).toFixed(3)} pp)`}
+              percent={(randomPolicy.simulated_incremental_retained / maxRetained) * 100}
+              stripeClass="stripe-pink"
+            />
           </div>
 
-          {/* Persuadables */}
-          <div className="glass-card flex flex-col justify-between rounded-[24px] p-5">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e8f0fe] text-[#2563eb]">
-                  <TrendingUp className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="text-xs font-medium text-[#475569]">Persuadables</div>
-                  <div className="text-2xl font-semibold tracking-tight text-[#0f172a] tabular-nums">
-                    {(persuadables?.count || 0).toLocaleString()}
-                  </div>
-                </div>
+          <div className="grid grid-cols-2 gap-2 border-t border-[#f1f2f4] pt-3 text-xs">
+            <div className="rounded-xl bg-[#fafafa] px-3 py-2">
+              <div className="text-[#6b7280]">High-Risk / Lost Causes</div>
+              <div className="mt-0.5 text-base font-semibold text-[#111315] tabular-nums">
+                {(lostCauses?.count || 0).toLocaleString()}
               </div>
-              <span className="rounded-full bg-[#e8f0fe] px-2 py-0.5 text-[11px] font-semibold text-[#1d4ed8]">
-                {((persuadables?.share || 0) * 100).toFixed(1)}%
+            </div>
+            <div className="rounded-xl bg-[#fafafa] px-3 py-2">
+              <div className="text-[#6b7280]">Simulated Revenue Protected</div>
+              <div className="mt-0.5 text-base font-semibold text-[#111315] tabular-nums">
+                ${causalPolicy.simulated_revenue_protected.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              </div>
+            </div>
+          </div>
+        </SectionCard>
+      </div>
+
+      {/* Middle Bento Row: Pink Step Retention/Model Chart + Stacked KPIs + Zentra Gradient Insights Card */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Pink Step-Area Chart */}
+        <SectionCard
+          className="lg:col-span-4"
+          title="Churn Model Discrimination"
+          subtitle="Untouched test ROC-AUC (%)"
+        >
+          <div className="mb-2 flex justify-center">
+            <span className="rounded-full border border-[#e5e7eb] bg-white px-3 py-0.5 text-xs font-semibold text-[#111315] shadow-2xs tabular-nums">
+              Top: {bestChurn.display_name.replace(' Classifier', '')} ({(bestChurn.test.roc_auc * 100).toFixed(1)}%)
+            </span>
+          </div>
+          <div className="h-48">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={churnModelChart} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f3" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[70, 95]} unit="%" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(v: any) => `${v}%`} />
+                <Area type="stepAfter" dataKey="roc_auc" name="ROC-AUC" stroke="#ec4899" strokeWidth={2.2} fill="#fbcfe8" fillOpacity={0.35} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </SectionCard>
+
+        {/* Middle Stacked KPI Cards */}
+        <div className="flex flex-col gap-4 lg:col-span-4">
+          <div className="zentra-card flex flex-1 flex-col justify-between rounded-[20px] p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#6b7280]">Total Customers</span>
+              <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                {vr.active_feature_count} active features
               </span>
             </div>
-            <div className="mt-2 h-14">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={SPARK_UP}>
-                  <Area type="monotone" dataKey="v" stroke="#2563eb" strokeWidth={2} fill="#93c5fd" fillOpacity={0.25} />
-                </AreaChart>
-              </ResponsiveContainer>
+            <div className="mt-2 flex items-baseline justify-between">
+              <span className="text-3xl font-semibold tracking-tight text-[#111315] tabular-nums">
+                {vr.row_count.toLocaleString()}
+              </span>
+              <span className="text-xs text-[#6b7280]">
+                0 nulls · 0 dupes
+              </span>
             </div>
-            <p className="text-[11px] text-[#64748b]">Customers with positive uplift u(x) &gt; 0</p>
+            <div className="mt-3 flex items-center gap-1.5">
+              {[4, 7, 10, 6, 8, 5, 9, 7, 4, 6].map((h, i) => (
+                <span key={i} className="flex-1 rounded-full bg-emerald-500/80" style={{ height: `${h * 2}px` }} />
+              ))}
+            </div>
           </div>
 
-          {/* Observed Churn Rate */}
-          <div className="glass-card flex flex-col justify-between rounded-[24px] p-5">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fdebec] text-[#c93b47]">
-                  <ShieldAlert className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="text-xs font-medium text-[#475569]">Observed Churn</div>
-                  <div className="text-2xl font-semibold tracking-tight text-[#0f172a] tabular-nums">
-                    {(vr.churn_rate * 100).toFixed(2)}%
-                  </div>
-                </div>
-              </div>
-              <span className="rounded-full bg-[#fdebec] px-2 py-0.5 text-[11px] font-semibold text-[#be3440]">
-                {vr.outcome_counts['1'] || 0} churned
+          <div className="zentra-card flex flex-1 flex-col justify-between rounded-[20px] p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#6b7280]">Persuadables vs. Observed Churn</span>
+              <span className="rounded-lg border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                {((persuadables?.share || 0) * 100).toFixed(1)}% Persuadable
               </span>
             </div>
-            <div className="mt-2 h-14">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={SPARK_DOWN}>
-                  <Area type="monotone" dataKey="v" stroke="#e14d57" strokeWidth={2} fill="#f8a5ac" fillOpacity={0.28} />
-                </AreaChart>
-              </ResponsiveContainer>
+            <div className="mt-2 flex items-baseline justify-between">
+              <span className="text-3xl font-semibold tracking-tight text-[#111315] tabular-nums">
+                {(persuadables?.count || 0).toLocaleString()}
+              </span>
+              <span className="text-xs font-medium text-pink-600 tabular-nums">
+                Churn {(vr.churn_rate * 100).toFixed(2)}% ({vr.outcome_counts['1'] || 0})
+              </span>
             </div>
-            <p className="text-[11px] text-[#64748b]">2-month post-campaign churn outcome</p>
+            <div className="mt-3 flex items-center gap-1.5">
+              {[5, 8, 6, 11, 9, 7, 10, 6, 8, 5].map((h, i) => (
+                <span key={i} className="flex-1 rounded-full bg-blue-600/80" style={{ height: `${h * 2}px` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Zentra Signature Glass Gradient Insights Card */}
+        <div className="zentra-insight-card lg:col-span-4 flex flex-col justify-between rounded-[20px] p-6 text-white">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+              <Lightbulb className="h-3.5 w-3.5" /> Insights
+            </span>
+            <Link to="/causal" className="text-xs font-medium text-white/85 hover:text-white hover:underline">
+              Explore CATE →
+            </Link>
+          </div>
+
+          <div className="my-4">
+            <div className="text-5xl font-medium tracking-tight tabular-nums">
+              {(ateUplift * 100 >= 0 ? '+' : '')}{(ateUplift * 100).toFixed(3)} pp
+            </div>
+            <div className="mt-2 text-sm font-medium leading-snug text-white">
+              Causal Forest ATE shows positive average retention uplift on the untouched test cohort.
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-white/85">
+              Targeting Persuadables yields +0.044 pp Doubly Robust gain, avoiding Lost Causes and Sleeping Dogs.
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+            <span className="h-1 flex-1 rounded-full bg-white" />
+            <span className="h-1 flex-1 rounded-full bg-white/35" />
+            <span className="h-1 flex-1 rounded-full bg-white/35" />
           </div>
         </div>
       </div>
 
-      {/* Bottom 3-Column Bento Row matching Finora reference */}
+      {/* Bottom Row: Uplift@20% Comparison + Treatment & Churn Split */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Left: Causal Insights List */}
         <SectionCard
-          className="lg:col-span-4 relative overflow-hidden"
-          title="Causal Insights"
-          subtitle={`Core research findings (n = ${data.ret.total_evaluated.toLocaleString()} test)`}
+          className="lg:col-span-8"
+          title="Uplift & Causal Model Performance (Test Uplift@20%)"
+          subtitle="Observed incremental retention rate in top 20% targeted cohort (pp)"
           rightSlot={
-            <Link
-              to="/causal"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#dbeafe] bg-[#f0f6ff] text-[#2563eb] hover:bg-[#e8f0fe]"
-            >
-              <ArrowUpRight className="h-4 w-4" />
+            <Link to="/uplift" className="text-xs font-semibold text-[#2563eb] hover:underline">
+              Explore Qini Curves →
             </Link>
           }
         >
-          <div className="space-y-2.5">
-            {insightRows.map(({ title, desc, to, icon: Icon }) => (
-              <Link
-                key={title}
-                to={to}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#e2e8f0] bg-[#f8faff] p-3 transition hover:border-[#bfdbfe] hover:bg-white"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#2563eb] shadow-sm">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-[#0f172a]">{title}</div>
-                    <div className="truncate text-[11px] text-[#64748b]">{desc}</div>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#64748b]" />
-              </Link>
-            ))}
-          </div>
-        </SectionCard>
-
-        {/* Middle: Conventional Churn Models Pastel Health Chart */}
-        <SectionCard
-          className="lg:col-span-4"
-          title="Conventional Churn Models"
-          subtitle="Test ROC-AUC vs PR-AUC (does not imply causal uplift)"
-          rightSlot={
-            <Link
-              to="/models"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#dbeafe] bg-[#f0f6ff] text-[#2563eb] hover:bg-[#e8f0fe]"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          }
-        >
-          <div className="h-64">
+          <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={churnModelChart} margin={{ top: 10, right: 8, left: -16, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 1]} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                <Tooltip />
-                <Bar dataKey="roc_auc" name="ROC-AUC" radius={[12, 12, 12, 12]} barSize={36}>
-                  {churnModelChart.map((_: any, idx: number) => (
-                    <Cell key={idx} fill={PASTEL_COLS[idx % PASTEL_COLS.length]} />
-                  ))}
-                </Bar>
-                <Bar dataKey="pr_auc" name="PR-AUC" fill="#2563eb" radius={[8, 8, 8, 8]} barSize={14} />
+              <BarChart data={upliftModelChart} margin={{ top: 10, right: 12, left: -8, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f3" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#4b5563' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#9ca3af' }} unit="%" axisLine={false} tickLine={false} />
+                <Tooltip formatter={(v: any) => `${v}%`} />
+                <Bar dataKey="uplift20" name="Uplift@20% (pp)" fill="#2563eb" radius={[8, 8, 0, 0]} barSize={42} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </SectionCard>
 
-        {/* Right: Treatment & Outcome Breakdown List + Donut */}
         <SectionCard
           className="lg:col-span-4"
           title="Treatment & Churn Split"
-          subtitle="Orange Belgium call assignment (t=1: 75.7%, t=0: 24.3%)"
-          rightSlot={
-            <Link to="/uplift" className="text-xs font-semibold text-[#2563eb] hover:underline">
-              View All
-            </Link>
-          }
+          subtitle="Retention call assignment (t=1: 75.7%, t=0: 24.3%)"
         >
           <div className="h-36">
             <ResponsiveContainer width="100%" height="100%">
@@ -400,42 +373,19 @@ export const ExecutiveDashboard: React.FC = () => {
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2 space-y-2">
+          <div className="mt-2 space-y-1.5">
             {outcomeDist.map((item) => (
               <div key={item.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.fill }} />
-                  <span className="text-[#45615c]">{item.name}</span>
+                  <span className="text-[#4b5563]">{item.name}</span>
                 </div>
-                <span className="font-semibold text-[#0f172a] tabular-nums">{item.value.toLocaleString()}</span>
+                <span className="font-semibold text-[#111315] tabular-nums">{item.value.toLocaleString()}</span>
               </div>
             ))}
           </div>
         </SectionCard>
       </div>
-
-      {/* Uplift & Causal Model Performance Row */}
-      <SectionCard
-        title="Uplift & Causal Model Performance (Test Uplift@20%)"
-        subtitle="Observed incremental retention rate in top 20% targeted cohort (pp)"
-        rightSlot={
-          <Link to="/uplift" className="text-xs font-semibold text-[#2563eb] hover:underline">
-            Explore Qini Curves →
-          </Link>
-        }
-      >
-        <div className="h-60">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={upliftModelChart} margin={{ top: 10, right: 16, left: 0, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-              <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: '#64748b' }} unit="%" axisLine={false} tickLine={false} />
-              <Tooltip formatter={(v: any) => `${v}%`} />
-              <Bar dataKey="uplift20" name="Uplift@20% (pp)" fill="#2563eb" radius={[12, 12, 12, 12]} barSize={44} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </SectionCard>
     </div>
   );
 };

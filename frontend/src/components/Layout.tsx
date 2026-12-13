@@ -10,6 +10,7 @@ import {
   GitBranch,
   LayoutDashboard,
   Menu,
+  Search,
   ShieldAlert,
   Target,
   TrendingUp,
@@ -31,24 +32,34 @@ const NAV_ITEMS = [
   { to: '/reports', label: 'Reports & Exports', icon: FileDown },
 ];
 
+const TOP_NAV = [
+  { to: '/', label: 'Home' },
+  { to: '/customers', label: 'Customers' },
+  { to: '/causal', label: 'Causal' },
+  { to: '/uplift', label: 'Uplift' },
+  { to: '/retention', label: 'Retention' },
+  { to: '/models', label: 'Models' },
+  { to: '/reports', label: 'Reports' },
+];
+
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [open, setOpen] = useState(false);
 
   const sidebarContent = (
-    <div className="glass-card flex h-full flex-col rounded-[24px] p-3.5">
-      <div className="flex items-center justify-between border-b border-[#e2e8f0] px-2 pb-3.5">
+    <div className="zentra-card flex h-full flex-col rounded-[20px] p-3.5">
+      <div className="flex items-center justify-between border-b border-[#eceef1] px-2 pb-3.5">
         <NavLink to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#ea580c] text-white shadow-xs">
             <BarChart3 className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight text-[#0f172a]">CausalRetain</div>
-            <div className="text-[11px] text-[#64748b]">Orange Belgium Uplift Lab</div>
+            <div className="text-sm font-bold tracking-tight text-[#111315]">causalretain</div>
+            <div className="text-[11px] text-[#6b7280]">Orange Belgium Uplift</div>
           </div>
         </NavLink>
         <button
           onClick={() => setOpen(false)}
-          className="rounded-full p-1 text-[#475569] hover:bg-white lg:hidden"
+          className="rounded-lg p-1 text-[#6b7280] hover:bg-slate-100 lg:hidden"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
@@ -63,10 +74,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             end={to === '/'}
             onClick={() => setOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[13px] font-medium transition-all ${
+              `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
                 isActive
-                  ? 'bg-[#2563eb] text-white shadow-sm shadow-[#2563eb]/25'
-                  : 'text-[#334155] hover:bg-white/90 hover:text-[#2563eb]'
+                  ? 'bg-[#141517] text-white shadow-xs'
+                  : 'text-[#4b5563] hover:bg-[#f3f4f6] hover:text-[#111315]'
               }`
             }
           >
@@ -76,17 +87,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         ))}
       </nav>
 
-      <div className="mt-3 rounded-2xl border border-[#e2e8f0] bg-[#f4f7ff] px-3.5 py-2.5 text-[11px] text-[#475569]">
-        <div className="font-semibold text-[#0f172a]">CausalForestDML + Uplift</div>
-        <div className="mt-0.5">n = 11,896 · 178 Features · CC BY-NC-ND</div>
+      <div className="mt-3 rounded-2xl border border-[#eceef1] bg-[#fafafa] px-3.5 py-2.5 text-[11px] text-[#6b7280]">
+        <div className="font-semibold text-[#111315]">CausalForestDML + Uplift</div>
+        <div className="mt-0.5">n = 11,896 · 178 Features</div>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen gap-4 p-3 text-[#0f172a] sm:p-5">
-      {/* Desktop Clear Labeled Glass Sidebar */}
-      <aside className="hidden w-64 shrink-0 lg:block">
+    <div className="flex min-h-screen gap-4 bg-[#f3f4f6] p-3 text-[#111315] sm:p-5">
+      {/* Desktop Clear Labeled Zentra Sidebar */}
+      <aside className="hidden w-60 shrink-0 lg:block">
         <div className="sticky top-5 h-[calc(100vh-2.5rem)]">{sidebarContent}</div>
       </aside>
 
@@ -94,51 +105,73 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {open && (
         <div className="fixed inset-0 z-50 flex p-3 lg:hidden">
           <div className="w-72 shrink-0">{sidebarContent}</div>
-          <div className="flex-1 bg-slate-950/30 backdrop-blur-xs" onClick={() => setOpen(false)} />
+          <div className="flex-1 bg-black/30 backdrop-blur-xs" onClick={() => setOpen(false)} />
         </div>
       )}
 
-      {/* Main Column */}
+      {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col gap-5">
-        {/* Top Floating Glass Header */}
-        <header className="sticky top-3 z-30 flex items-center justify-between gap-3 rounded-full border border-white/90 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-md">
+        {/* Zentra Top Bar */}
+        <header className="zentra-card sticky top-3 z-30 flex items-center justify-between gap-3 rounded-[18px] px-4 py-2.5">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-[#2563eb] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e5e7eb] bg-white text-[#111315] lg:hidden"
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <div className="text-sm font-semibold text-[#0f172a]">
-                Customer Churn Prediction &amp; Causal Retention Optimization
-              </div>
-              <div className="hidden text-[11px] text-[#64748b] sm:block">
-                Heterogeneous Treatment Effect Estimation (CausalForestDML) vs. Conventional Churn Risk
-              </div>
-            </div>
+
+            <nav className="hidden items-center gap-1 md:flex">
+              {TOP_NAV.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) =>
+                    `rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-[#141517] text-white'
+                        : 'text-[#6b7280] hover:bg-[#f3f4f6] hover:text-[#111315]'
+                    }`
+                  }
+                >
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <div className="hidden items-center gap-2 rounded-full bg-[#eff6ff] py-1 pl-1.5 pr-3 sm:flex">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2563eb] text-[10px] font-bold text-white">
+          <div className="flex items-center gap-2">
+            <NavLink
+              to="/customers"
+              title="Search Customers"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5e7eb] bg-[#fafafa] text-[#4b5563] hover:bg-white hover:text-[#111315]"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </NavLink>
+            <NavLink
+              to="/monitoring"
+              title="Model Monitoring"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5e7eb] bg-[#fafafa] text-[#4b5563] hover:bg-white hover:text-[#111315]"
+            >
+              <Activity className="h-3.5 w-3.5" />
+            </NavLink>
+            <div className="flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-[#fafafa] py-1 pl-1 pr-2.5">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#141517] text-[10px] font-bold text-white">
                 OB
               </div>
-              <span className="text-xs font-medium text-[#1e293b]">Orange Belgium</span>
+              <span className="hidden text-xs font-medium text-[#111315] sm:inline">Orange Belgium</span>
             </div>
-            <span className="rounded-full border border-[#bfdbfe] bg-[#e8f0fe] px-2.5 py-1 text-xs font-medium text-[#1d4ed8]">
-              Causal Engine Active
-            </span>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-7xl flex-1 pb-2">{children}</main>
 
-        {/* Glassmorphism Footer */}
-        <footer className="glass-card mx-auto flex w-full max-w-7xl flex-col justify-between gap-3 rounded-[24px] px-5 py-4 text-xs text-[#64748b] sm:flex-row sm:items-center">
+        {/* Zentra Footer */}
+        <footer className="zentra-card mx-auto flex w-full max-w-7xl flex-col justify-between gap-3 rounded-[20px] px-5 py-4 text-xs text-[#6b7280] sm:flex-row sm:items-center">
           <div>
-            <div className="font-semibold text-[#0f172a]">
+            <div className="font-semibold text-[#111315]">
               CausalRetain AI · Customer Churn Prediction &amp; Causal Retention Optimization
             </div>
             <div className="mt-0.5 text-[11px]">
@@ -146,17 +179,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#334155]">
-            <NavLink to="/causal" className="hover:text-[#2563eb]">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#374151]">
+            <NavLink to="/causal" className="hover:text-[#111315]">
               Causal Impact
             </NavLink>
-            <NavLink to="/uplift" className="hover:text-[#2563eb]">
+            <NavLink to="/uplift" className="hover:text-[#111315]">
               Uplift Analysis
             </NavLink>
-            <NavLink to="/models" className="hover:text-[#2563eb]">
+            <NavLink to="/models" className="hover:text-[#111315]">
               Model Lab
             </NavLink>
-            <NavLink to="/reports" className="hover:text-[#2563eb]">
+            <NavLink to="/reports" className="hover:text-[#111315]">
               Reports
             </NavLink>
           </div>

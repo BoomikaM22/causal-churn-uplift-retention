@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 export const BusinessSimulator: React.FC = () => {
   const [budget, setBudget] = useState(5000);
@@ -43,8 +43,13 @@ export const BusinessSimulator: React.FC = () => {
   const p = data.scenario.policies;
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+    <div className="space-y-5">
+      <PageHeader
+        title="Business Simulator"
+        subtitle="Counterfactual retention budget, unit cost, LTV, and targeting strategy sweep"
+        pills={[`Budget $${budget.toLocaleString()}`, `LTV $${ltv}`]}
+      />
+      <div className="rounded-[20px] border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-900">
         <span className="font-semibold">Configurable Business Simulation Notice:</span> {data.simulation_disclaimer}
       </div>
 
@@ -72,7 +77,7 @@ export const BusinessSimulator: React.FC = () => {
           </div>
         </div>
         <div className="mt-4 flex justify-end">
-          <button onClick={simulate} disabled={loading} className="rounded-full bg-[#2563eb] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#1d4ed8] disabled:opacity-50">
+          <button onClick={simulate} disabled={loading} className="rounded-xl bg-[#141517] px-5 py-2 text-sm font-medium text-white shadow-xs hover:bg-[#27292d] disabled:opacity-50">
             {loading ? 'Simulating...' : 'Run Business Simulation'}
           </button>
         </div>
@@ -80,10 +85,10 @@ export const BusinessSimulator: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <KpiCard
+          variant="featured"
           title="Causal Uplift Net Value"
           value={`$${p.causal_uplift.simulated_net_business_value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
           subtitle={`ROI: ${p.causal_uplift.simulated_roi_percent.toFixed(1)}% · Targeted: ${p.causal_uplift.targeted_customers}`}
-          accent="emerald"
         />
         <KpiCard
           title="Churn-Risk Net Value"

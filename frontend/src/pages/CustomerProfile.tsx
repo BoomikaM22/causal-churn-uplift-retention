@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ArrowLeft } from 'lucide-react';
 import { api } from '../api/client';
-import { ErrorState, KpiCard, LoadingState, SEGMENT_BADGE, SectionCard } from '../components/ui';
+import { ErrorState, KpiCard, LoadingState, PageHeader, SEGMENT_BADGE, SectionCard } from '../components/ui';
 
 export const CustomerProfile: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,32 +44,28 @@ export const CustomerProfile: React.FC = () => {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+    <div className="space-y-5">
+      <PageHeader
+        title={`Customer #${profile.customer_index}`}
+        subtitle={`Split: ${profile.split.toUpperCase()} · Observed t=${profile.observed_treatment} · y=${profile.observed_churn}`}
+        pills={[profile.segment, `${profile.risk_tier} Risk`]}
+        rightSlot={
           <Link
             to="/customers"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111315] hover:bg-[#fafafa]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Customers
           </Link>
-          <h2 className="text-xl font-semibold text-slate-900">Customer #{profile.customer_index}</h2>
-          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${SEGMENT_BADGE[profile.segment] || ''}`}>
-            {profile.segment}
-          </span>
-        </div>
-        <div className="text-xs text-slate-500">
-          Split: <span className="font-semibold uppercase">{profile.split}</span> · Observed t={profile.observed_treatment} · y={profile.observed_churn}
-        </div>
-      </div>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard title="Churn Probability" value={`${(profile.churn_probability * 100).toFixed(2)}%`} subtitle={`Risk Tier: ${profile.risk_tier}`} accent="amber" />
         <KpiCard
+          variant="featured"
           title="Causal Retention Uplift"
           value={`${profile.causal_estimates.retention_uplift >= 0 ? '+' : ''}${(profile.causal_estimates.retention_uplift * 100).toFixed(2)} pp`}
           subtitle={`95% CI: [${(profile.causal_estimates.ci_lower * 100).toFixed(2)}, ${(profile.causal_estimates.ci_upper * 100).toFixed(2)}] pp`}
-          accent="emerald"
         />
         <KpiCard
           title="Control vs. Treated Risk"

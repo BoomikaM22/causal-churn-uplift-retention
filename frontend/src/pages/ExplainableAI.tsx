@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
-import { ErrorState, LoadingState, SectionCard } from '../components/ui';
+import { ErrorState, LoadingState, PageHeader, SectionCard } from '../components/ui';
 
 export const ExplainableAI: React.FC = () => {
   const [globalXai, setGlobalXai] = useState<any>(null);
@@ -40,8 +40,13 @@ export const ExplainableAI: React.FC = () => {
   if (!globalXai || !custXai) return <LoadingState label="Computing SHAP & Causal Treatment-Effect Explanations..." />;
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-[24px] border border-[#bfdbfe] bg-[#eef4ff] p-4 text-xs text-[#1e3a8a] space-y-1">
+    <div className="space-y-5">
+      <PageHeader
+        title="Explainable AI"
+        subtitle="Global & customer-level SHAP for churn risk separated from CausalForestDML CATE explanations"
+        pills={[`Customer #${custXai.customer_index}`, custXai.segment]}
+      />
+      <div className="rounded-[20px] border border-[#bfdbfe] bg-[#eef4ff] p-4 text-xs text-[#1e3a8a] space-y-1">
         <div className="font-semibold">Scientific Interpretability Guardrails:</div>
         {globalXai.methodological_guardrails.map((g: string) => (
           <div key={g}>• {g}</div>
@@ -99,7 +104,7 @@ export const ExplainableAI: React.FC = () => {
             />
             <button
               onClick={() => inspectCustomer(custId)}
-              className="rounded-full bg-[#2563eb] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1d4ed8]"
+              className="rounded-xl bg-[#141517] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#27292d]"
             >
               Explain Customer
             </button>
