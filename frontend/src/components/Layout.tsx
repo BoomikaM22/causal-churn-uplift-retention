@@ -133,7 +133,34 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 pb-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 pb-2">{children}</main>
+
+        {/* Glassmorphism Footer */}
+        <footer className="glass-card mx-auto flex w-full max-w-7xl flex-col justify-between gap-3 rounded-[24px] px-5 py-4 text-xs text-[#64748b] sm:flex-row sm:items-center">
+          <div>
+            <div className="font-semibold text-[#0f172a]">
+              CausalRetain AI · Customer Churn Prediction &amp; Causal Retention Optimization
+            </div>
+            <div className="mt-0.5 text-[11px]">
+              Orange Belgium Uplift Benchmark (n = 11,896 · CC BY-NC-ND 4.0) · Business ROI figures are configurable simulations.
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#334155]">
+            <NavLink to="/causal" className="hover:text-[#2563eb]">
+              Causal Impact
+            </NavLink>
+            <NavLink to="/uplift" className="hover:text-[#2563eb]">
+              Uplift Analysis
+            </NavLink>
+            <NavLink to="/models" className="hover:text-[#2563eb]">
+              Model Lab
+            </NavLink>
+            <NavLink to="/reports" className="hover:text-[#2563eb]">
+              Reports
+            </NavLink>
+          </div>
+        </footer>
       </div>
     </div>
   );

@@ -44,6 +44,7 @@ describe('UI Components & Navigation', () => {
     ].forEach((label) => {
       expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     });
+    expect(screen.getByText(/Orange Belgium Uplift Benchmark/i)).toBeInTheDocument();
   });
 
   it('renders Reports export links and dataset provenance', async () => {
