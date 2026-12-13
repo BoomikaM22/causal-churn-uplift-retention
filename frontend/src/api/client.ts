@@ -25,6 +25,10 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     }
     throw new ApiError(res.status, msg);
   }
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(res.status, 'Backend API returned non-JSON response. Verify VITE_API_BASE_URL and backend status.');
+  }
   return res.json() as Promise<T>;
 }
 
