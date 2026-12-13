@@ -1,0 +1,42 @@
+{
+  "row_count": 11896,
+  "column_count": 180,
+  "feature_count": 178,
+  "active_feature_count": 176,
+  "missing_total": 0,
+  "missing_by_column": {},
+  "duplicate_rows": 0,
+  "constant_columns": [
+    "PC160",
+    "FACTOR3"
+  ],
+  "treatment_counts": {
+    "1": 9010,
+    "0": 2886
+  },
+  "outcome_counts": {
+    "0": 11488,
+    "1": 408
+  },
+  "contingency": {
+    "t0_y0": 2781,
+    "t0_y1": 105,
+    "t1_y0": 8707,
+    "t1_y1": 303
+  },
+  "treatment_rate": 0.7573974445191661,
+  "churn_rate": 0.03429724277067922,
+  "control_churn_rate": 0.036382536382536385,
+  "treated_churn_rate": 0.03362930077691454,
+  "naive_ate_churn": -0.002753235605621844,
+  "naive_retention_uplift": 0.002753235605621844,
+  "first_half_treatment_rate": 0.6815736381977135,
+  "second_half_treatment_rate": 0.8332212508406187,
+  "extreme_outlier_rows": 717,
+  "valid": true,
+  "warnings": [
+    "Zero/near-zero variance columns excluded from modeling: ['PC160', 'FACTOR3']",
+    "Row-order wave drift detected in treatment rate (0.682 vs 0.833); shuffled joint (t, y) stratification enforced.",
+    "717 records have extreme PC outliers (|z| > 8); RobustScaler recommended."
+  ]
+}

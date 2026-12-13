@@ -1,0 +1,2936 @@
+{
+  "validation_report": {
+    "row_count": 11896,
+    "column_count": 180,
+    "feature_count": 178,
+    "active_feature_count": 176,
+    "missing_total": 0,
+    "missing_by_column": {},
+    "duplicate_rows": 0,
+    "constant_columns": [
+      "PC160",
+      "FACTOR3"
+    ],
+    "treatment_counts": {
+      "1": 9010,
+      "0": 2886
+    },
+    "outcome_counts": {
+      "0": 11488,
+      "1": 408
+    },
+    "contingency": {
+      "t0_y0": 2781,
+      "t0_y1": 105,
+      "t1_y0": 8707,
+      "t1_y1": 303
+    },
+    "treatment_rate": 0.7573974445191661,
+    "churn_rate": 0.03429724277067922,
+    "control_churn_rate": 0.036382536382536385,
+    "treated_churn_rate": 0.03362930077691454,
+    "naive_ate_churn": -0.002753235605621844,
+    "naive_retention_uplift": 0.002753235605621844,
+    "first_half_treatment_rate": 0.6815736381977135,
+    "second_half_treatment_rate": 0.8332212508406187,
+    "extreme_outlier_rows": 717,
+    "valid": true,
+    "warnings": [
+      "Zero/near-zero variance columns excluded from modeling: ['PC160', 'FACTOR3']",
+      "Row-order wave drift detected in treatment rate (0.682 vs 0.833); shuffled joint (t, y) stratification enforced.",
+      "717 records have extreme PC outliers (|z| > 8); RobustScaler recommended."
+    ]
+  },
+  "best_churn_model": "lightgbm",
+  "best_uplift_model": "s_learner",
+  "churn_models": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "model_family": "churn",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "C": 0.1,
+        "max_iter": 1000,
+        "solver": "lbfgs",
+        "penalty": "l2"
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/churn_logistic_regression.joblib",
+      "training_time_sec": 19.359,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "threshold": 0.13,
+        "accuracy": 0.9352669188734762,
+        "precision": 0.23636363636363636,
+        "recall": 0.3987730061349693,
+        "f1_score": 0.2968036529680365,
+        "roc_auc": 0.8189806871966727,
+        "pr_auc": 0.1742276294339215,
+        "brier_score": 0.03187208112478644,
+        "ece": 0.005817946858974008,
+        "confusion_matrix": {
+          "tn": 8770,
+          "fp": 420,
+          "fn": 196,
+          "tp": 130
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.018901397286465154,
+            "fraction_positive": 0.019349667964277537,
+            "count": 8734
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.13789371095612757,
+            "fraction_positive": 0.156312625250501,
+            "count": 499
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.24051620362749773,
+            "fraction_positive": 0.2898550724637681,
+            "count": 138
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.3435908821645398,
+            "fraction_positive": 0.2711864406779661,
+            "count": 59
+          },
+          {
+            "bin_mid": 0.45,
+            "mean_predicted": 0.44431759959418166,
+            "fraction_positive": 0.28125,
+            "count": 32
+          },
+          {
+            "bin_mid": 0.55,
+            "mean_predicted": 0.5412229738980964,
+            "fraction_positive": 0.35714285714285715,
+            "count": 14
+          },
+          {
+            "bin_mid": 0.6500000000000001,
+            "mean_predicted": 0.6532612557477384,
+            "fraction_positive": 0.25,
+            "count": 8
+          },
+          {
+            "bin_mid": 0.75,
+            "mean_predicted": 0.7449165585869177,
+            "fraction_positive": 0.35714285714285715,
+            "count": 14
+          },
+          {
+            "bin_mid": 0.8500000000000001,
+            "mean_predicted": 0.8535428288190056,
+            "fraction_positive": 0.16666666666666666,
+            "count": 6
+          },
+          {
+            "bin_mid": 0.95,
+            "mean_predicted": 0.9671048641064872,
+            "fraction_positive": 0.08333333333333333,
+            "count": 12
+          }
+        ]
+      },
+      "test": {
+        "threshold": 0.13,
+        "accuracy": 0.9319327731092437,
+        "precision": 0.22602739726027396,
+        "recall": 0.4024390243902439,
+        "f1_score": 0.2894736842105263,
+        "roc_auc": 0.8468737396251248,
+        "pr_auc": 0.22088538745059058,
+        "brier_score": 0.03033062375318153,
+        "ece": 0.004176840336764846,
+        "confusion_matrix": {
+          "tn": 2185,
+          "fp": 113,
+          "fn": 49,
+          "tp": 33
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.01925152475045769,
+            "fraction_positive": 0.01849283402681461,
+            "count": 2163
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.13847027667408304,
+            "fraction_positive": 0.13793103448275862,
+            "count": 145
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.23539560313207827,
+            "fraction_positive": 0.2777777777777778,
+            "count": 36
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.3405782496381726,
+            "fraction_positive": 0.2777777777777778,
+            "count": 18
+          },
+          {
+            "bin_mid": 0.45,
+            "mean_predicted": 0.4331132643539204,
+            "fraction_positive": 0.3333333333333333,
+            "count": 6
+          },
+          {
+            "bin_mid": 0.55,
+            "mean_predicted": 0.5396221545631781,
+            "fraction_positive": 0.5,
+            "count": 2
+          },
+          {
+            "bin_mid": 0.6500000000000001,
+            "mean_predicted": 0.6237900407399399,
+            "fraction_positive": 0.0,
+            "count": 2
+          },
+          {
+            "bin_mid": 0.75,
+            "mean_predicted": 0.7395160787948798,
+            "fraction_positive": 0.5,
+            "count": 2
+          },
+          {
+            "bin_mid": 0.8500000000000001,
+            "mean_predicted": 0.8488092332322748,
+            "fraction_positive": 1.0,
+            "count": 2
+          },
+          {
+            "bin_mid": 0.95,
+            "mean_predicted": 0.9646393499827612,
+            "fraction_positive": 0.25,
+            "count": 4
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "display_name": "Random Forest Classifier",
+      "model_family": "churn",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt"
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/churn_random_forest.joblib",
+      "training_time_sec": 124.514,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "threshold": 0.08,
+        "accuracy": 0.9211853720050441,
+        "precision": 0.13448275862068965,
+        "recall": 0.2392638036809816,
+        "f1_score": 0.17218543046357615,
+        "roc_auc": 0.7787215364793688,
+        "pr_auc": 0.1113552196577588,
+        "brier_score": 0.031895241746371705,
+        "ece": 0.0017500585490812944,
+        "confusion_matrix": {
+          "tn": 8688,
+          "fp": 502,
+          "fn": 248,
+          "tp": 78
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.03227205158584669,
+            "fraction_positive": 0.030887612441747047,
+            "count": 9227
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.1261507725150414,
+            "fraction_positive": 0.13829787234042554,
+            "count": 282
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.22087785432972926,
+            "fraction_positive": 0.2857142857142857,
+            "count": 7
+          }
+        ]
+      },
+      "test": {
+        "threshold": 0.08,
+        "accuracy": 0.9243697478991597,
+        "precision": 0.14492753623188406,
+        "recall": 0.24390243902439024,
+        "f1_score": 0.18181818181818182,
+        "roc_auc": 0.8170041817911652,
+        "pr_auc": 0.11851858419112368,
+        "brier_score": 0.03193724530039428,
+        "ece": 0.0024930873857722537,
+        "confusion_matrix": {
+          "tn": 2180,
+          "fp": 118,
+          "fn": 62,
+          "tp": 20
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.03274486762613389,
+            "fraction_positive": 0.030789245446660885,
+            "count": 2306
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.12940698334765932,
+            "fraction_positive": 0.14864864864864866,
+            "count": 74
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "display_name": "XGBoost Classifier",
+      "model_family": "churn",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 2.0
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/churn_xgboost.joblib",
+      "training_time_sec": 79.003,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "threshold": 0.08,
+        "accuracy": 0.9288566624632199,
+        "precision": 0.2127659574468085,
+        "recall": 0.3987730061349693,
+        "f1_score": 0.27748132337246534,
+        "roc_auc": 0.8289485103172961,
+        "pr_auc": 0.1897955585870929,
+        "brier_score": 0.030468766052409387,
+        "ece": 0.012298032117661157,
+        "confusion_matrix": {
+          "tn": 8709,
+          "fp": 481,
+          "fn": 196,
+          "tp": 130
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.014679416761344984,
+            "fraction_positive": 0.02433920704845815,
+            "count": 9080
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.13853318838408432,
+            "fraction_positive": 0.2118380062305296,
+            "count": 321
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.23813175922864444,
+            "fraction_positive": 0.2857142857142857,
+            "count": 77
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.3419137192623956,
+            "fraction_positive": 0.39285714285714285,
+            "count": 28
+          },
+          {
+            "bin_mid": 0.45,
+            "mean_predicted": 0.4420860835484096,
+            "fraction_positive": 0.42857142857142855,
+            "count": 7
+          },
+          {
+            "bin_mid": 0.55,
+            "mean_predicted": 0.5338194370269775,
+            "fraction_positive": 0.3333333333333333,
+            "count": 3
+          }
+        ]
+      },
+      "test": {
+        "threshold": 0.08,
+        "accuracy": 0.926890756302521,
+        "precision": 0.21951219512195122,
+        "recall": 0.43902439024390244,
+        "f1_score": 0.2926829268292683,
+        "roc_auc": 0.8673501878621919,
+        "pr_auc": 0.2453707844942262,
+        "brier_score": 0.02965988607214592,
+        "ece": 0.010724447558850674,
+        "confusion_matrix": {
+          "tn": 2170,
+          "fp": 128,
+          "fn": 46,
+          "tp": 36
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.01611110182256126,
+            "fraction_positive": 0.022104332449160036,
+            "count": 2262
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.13820246077246137,
+            "fraction_positive": 0.23333333333333334,
+            "count": 90
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.23433337608973184,
+            "fraction_positive": 0.3333333333333333,
+            "count": 15
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.35252069930235547,
+            "fraction_positive": 0.3333333333333333,
+            "count": 6
+          },
+          {
+            "bin_mid": 0.45,
+            "mean_predicted": 0.46591052909692127,
+            "fraction_positive": 0.6666666666666666,
+            "count": 6
+          },
+          {
+            "bin_mid": 0.6500000000000001,
+            "mean_predicted": 0.6010586023330688,
+            "fraction_positive": 0.0,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "lightgbm": {
+      "model_name": "lightgbm",
+      "display_name": "LightGBM Classifier",
+      "model_family": "churn",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "num_leaves": 24,
+        "learning_rate": 0.05,
+        "min_child_samples": 25
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/churn_lightgbm.joblib",
+      "training_time_sec": 53.038,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "threshold": 0.04,
+        "accuracy": 0.9047919293820933,
+        "precision": 0.18340611353711792,
+        "recall": 0.5153374233128835,
+        "f1_score": 0.27053140096618356,
+        "roc_auc": 0.8314882808066917,
+        "pr_auc": 0.17329875114305462,
+        "brier_score": 0.03124165256741539,
+        "ece": 0.019020237544431485,
+        "confusion_matrix": {
+          "tn": 8442,
+          "fp": 748,
+          "fn": 158,
+          "tp": 168
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.010745543753216196,
+            "fraction_positive": 0.02870761564294226,
+            "count": 9231
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.1368392133664115,
+            "fraction_positive": 0.17370892018779344,
+            "count": 213
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.2431453560707776,
+            "fraction_positive": 0.3333333333333333,
+            "count": 45
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.3381646094082726,
+            "fraction_positive": 0.3888888888888889,
+            "count": 18
+          },
+          {
+            "bin_mid": 0.45,
+            "mean_predicted": 0.4505139162518722,
+            "fraction_positive": 0.4,
+            "count": 5
+          },
+          {
+            "bin_mid": 0.55,
+            "mean_predicted": 0.5278454292672151,
+            "fraction_positive": 0.0,
+            "count": 4
+          }
+        ]
+      },
+      "test": {
+        "threshold": 0.04,
+        "accuracy": 0.8878151260504201,
+        "precision": 0.17993079584775087,
+        "recall": 0.6341463414634146,
+        "f1_score": 0.2803234501347709,
+        "roc_auc": 0.8614649005497887,
+        "pr_auc": 0.25264921285018616,
+        "brier_score": 0.030158800440411717,
+        "ece": 0.01607993798516115,
+        "confusion_matrix": {
+          "tn": 2061,
+          "fp": 237,
+          "fn": 30,
+          "tp": 52
+        },
+        "calibration_curve": [
+          {
+            "bin_mid": 0.05,
+            "mean_predicted": 0.012637969147246795,
+            "fraction_positive": 0.0257529463116543,
+            "count": 2291
+          },
+          {
+            "bin_mid": 0.15000000000000002,
+            "mean_predicted": 0.13462585060293372,
+            "fraction_positive": 0.2,
+            "count": 70
+          },
+          {
+            "bin_mid": 0.25,
+            "mean_predicted": 0.22656759601971901,
+            "fraction_positive": 0.3,
+            "count": 10
+          },
+          {
+            "bin_mid": 0.35000000000000003,
+            "mean_predicted": 0.3429638640635002,
+            "fraction_positive": 0.6666666666666666,
+            "count": 9
+          }
+        ]
+      }
+    }
+  },
+  "uplift_models": {
+    "s_learner": {
+      "model_name": "s_learner",
+      "display_name": "S-Learner (LightGBM)",
+      "model_family": "uplift",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "learner": "LGBMClassifier",
+        "n_estimators": 200,
+        "max_depth": 5
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/uplift_s_learner.joblib",
+      "training_time_sec": 63.59,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "qini_coefficient": 0.0005269419693822782,
+        "auuc": 0.0021861218319075525,
+        "total_incremental_retained": 20.186227804243572,
+        "uplift_at_10": 0.005151195499296768,
+        "uplift_at_20": 0.003921079613157019,
+        "uplift_at_30": -0.00034588974887783674,
+        "uplift_at_50": 0.005993106248645241,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0001,
+            "model_incremental": 0.0,
+            "random_incremental": 0.002121293380017189,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0528,
+            "model_incremental": 2.452991452991455,
+            "random_incremental": 1.0648892767686289,
+            "uplift_rate": 0.0063714063714063185
+          },
+          {
+            "fraction": 0.1054,
+            "model_incremental": 5.488188976377955,
+            "random_incremental": 2.1276572601572408,
+            "uplift_rate": 0.007327355108648792
+          },
+          {
+            "fraction": 0.1579,
+            "model_incremental": 6.319512195121888,
+            "random_incremental": 3.1883039501658357,
+            "uplift_rate": 0.005781804387119838
+          },
+          {
+            "fraction": 0.2106,
+            "model_incremental": 1.2391304347825098,
+            "random_incremental": 4.251071933554447,
+            "uplift_rate": 0.0008533956162414258
+          },
+          {
+            "fraction": 0.2632,
+            "model_incremental": 5.171554252199485,
+            "random_incremental": 5.313839916943058,
+            "uplift_rate": 0.002836837220076438
+          },
+          {
+            "fraction": 0.3159,
+            "model_incremental": 0.1739130434780236,
+            "random_incremental": 6.376607900331671,
+            "uplift_rate": 7.984988222142775e-05
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": -1.75,
+            "random_incremental": 7.439375883720283,
+            "uplift_rate": -0.0006925207756233176
+          },
+          {
+            "fraction": 0.4211,
+            "model_incremental": 0.34435962680254306,
+            "random_incremental": 8.500022573728877,
+            "uplift_rate": 0.00012176790198104026
+          },
+          {
+            "fraction": 0.4737,
+            "model_incremental": 12.16068866571004,
+            "random_incremental": 9.56279055711749,
+            "uplift_rate": 0.0039051665593160534
+          },
+          {
+            "fraction": 0.5264,
+            "model_incremental": 21.494533762057927,
+            "random_incremental": 10.6255585405061,
+            "uplift_rate": 0.006223084470775353
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 25.320708613317038,
+            "random_incremental": 11.688326523894712,
+            "uplift_rate": 0.006537750739302073
+          },
+          {
+            "fraction": 0.6316,
+            "model_incremental": 28.513654851830324,
+            "random_incremental": 12.748973213903307,
+            "uplift_rate": 0.00664808926365823
+          },
+          {
+            "fraction": 0.6842,
+            "model_incremental": 26.3797117516624,
+            "random_incremental": 13.81174119729192,
+            "uplift_rate": 0.005604357712271746
+          },
+          {
+            "fraction": 0.7369,
+            "model_incremental": 27.574736842105267,
+            "random_incremental": 14.87450918068053,
+            "uplift_rate": 0.0053941191005683065
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 30.675390035228702,
+            "random_incremental": 15.937277164069142,
+            "uplift_rate": 0.005551102069350167
+          },
+          {
+            "fraction": 0.8422,
+            "model_incremental": 27.97645362806361,
+            "random_incremental": 17.000045147457755,
+            "uplift_rate": 0.004715397543917699
+          },
+          {
+            "fraction": 0.8947,
+            "model_incremental": 25.248962655601645,
+            "random_incremental": 18.060691837466347,
+            "uplift_rate": 0.003979347936264976
+          },
+          {
+            "fraction": 0.9474,
+            "model_incremental": 24.118279569892366,
+            "random_incremental": 19.12345982085496,
+            "uplift_rate": 0.0035556950567436907
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 20.186227804243572,
+            "random_incremental": 20.186227804243572,
+            "uplift_rate": 0.0028009196342783094
+          }
+        ],
+        "treated_count": 7207,
+        "control_count": 2309,
+        "ate_estimate": -8.169916080963181e-07,
+        "ate_ci_lower": -7.748328024638564e-06,
+        "ate_ci_upper": 6.114344808445928e-06,
+        "dr_policy_value": 0.9651461563881263,
+        "dr_treat_none_value": 0.9648604465177537,
+        "dr_treat_all_value": 0.9665307036897111,
+        "dr_gain_over_none": 0.00028570987037257467,
+        "dr_gain_over_all": -0.001384547301584771,
+        "target_rate": 0.00830180748213535
+      },
+      "test": {
+        "qini_coefficient": 0.001524440447166641,
+        "auuc": 0.003403219950891824,
+        "total_incremental_retained": 4.620450606585791,
+        "uplift_at_10": 0.019970193740685538,
+        "uplift_at_20": 0.01333333333333342,
+        "uplift_at_30": 0.007618200681784426,
+        "uplift_at_50": 0.00883322346736981,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0004,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0019413658010864671,
+            "uplift_rate": -1.0
+          },
+          {
+            "fraction": 0.0529,
+            "model_incremental": -2.0,
+            "random_incremental": 0.24461209093689484,
+            "uplift_rate": -0.01980198019801982
+          },
+          {
+            "fraction": 0.1055,
+            "model_incremental": 2.6551724137931103,
+            "random_incremental": 0.4872828160727032,
+            "uplift_rate": 0.013757370019653381
+          },
+          {
+            "fraction": 0.1584,
+            "model_incremental": 7.234693877551024,
+            "random_incremental": 0.731894907009598,
+            "uplift_rate": 0.025930802428498212
+          },
+          {
+            "fraction": 0.2109,
+            "model_incremental": 2.477611940298516,
+            "random_incremental": 0.9745656321454064,
+            "uplift_rate": 0.006732641142115581
+          },
+          {
+            "fraction": 0.2634,
+            "model_incremental": -0.3333333333333144,
+            "random_incremental": 1.2172363572812148,
+            "uplift_rate": -0.0007309941520466934
+          },
+          {
+            "fraction": 0.316,
+            "model_incremental": 3.695652173913004,
+            "random_incremental": 1.459907082417023,
+            "uplift_rate": 0.006781013163143168
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 0.0748031496062822,
+            "random_incremental": 1.7025778075528317,
+            "uplift_rate": 0.0001200692610053844
+          },
+          {
+            "fraction": 0.4214,
+            "model_incremental": 0.11564625850337507,
+            "random_incremental": 1.9471898984897265,
+            "uplift_rate": 0.00016311178914452107
+          },
+          {
+            "fraction": 0.4739,
+            "model_incremental": 6.906976744186068,
+            "random_incremental": 2.1898606236255347,
+            "uplift_rate": 0.00880991931656383
+          },
+          {
+            "fraction": 0.5265,
+            "model_incremental": 6.316195372750599,
+            "random_incremental": 2.4325313487613434,
+            "uplift_rate": 0.0073104113110540325
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 5.911330049261096,
+            "random_incremental": 2.6752020738971516,
+            "uplift_rate": 0.00608161527701756
+          },
+          {
+            "fraction": 0.6319,
+            "model_incremental": 7.7547169811321055,
+            "random_incremental": 2.919814164834046,
+            "uplift_rate": 0.007180293501048207
+          },
+          {
+            "fraction": 0.6845,
+            "model_incremental": 8.236363636363649,
+            "random_incremental": 3.1624848899698548,
+            "uplift_rate": 0.006927135102071991
+          },
+          {
+            "fraction": 0.737,
+            "model_incremental": 9.681127982646558,
+            "random_incremental": 3.4051556151056634,
+            "uplift_rate": 0.007487337960283447
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 15.325102880658505,
+            "random_incremental": 3.6478263402414712,
+            "uplift_rate": 0.01100150960564139
+          },
+          {
+            "fraction": 0.842,
+            "model_incremental": 14.053254437869782,
+            "random_incremental": 3.89049706537728,
+            "uplift_rate": 0.00938761151494305
+          },
+          {
+            "fraction": 0.895,
+            "model_incremental": 10.225988700564812,
+            "random_incremental": 4.135109156314175,
+            "uplift_rate": 0.006395239962829868
+          },
+          {
+            "fraction": 0.9475,
+            "model_incremental": 7.788043478260761,
+            "random_incremental": 4.377779881449983,
+            "uplift_rate": 0.004573131813423781
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 4.620450606585791,
+            "random_incremental": 4.620450606585791,
+            "uplift_rate": 0.002562645927113638
+          }
+        ],
+        "treated_count": 1803,
+        "control_count": 577,
+        "ate_estimate": 0.0,
+        "ate_ci_lower": 0.0,
+        "ate_ci_upper": 0.0,
+        "dr_policy_value": 0.96497057336247,
+        "dr_treat_none_value": 0.96497057336247,
+        "dr_treat_all_value": 0.9663266274832147,
+        "dr_gain_over_none": 0.0,
+        "dr_gain_over_all": -0.0013560541207446875,
+        "target_rate": 0.0
+      }
+    },
+    "t_learner": {
+      "model_name": "t_learner",
+      "display_name": "T-Learner (LightGBM)",
+      "model_family": "uplift",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "learner": "LGBMClassifier",
+        "n_estimators": 180,
+        "max_depth": 4
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/uplift_t_learner.joblib",
+      "training_time_sec": 80.336,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "qini_coefficient": -0.0016811198959794848,
+        "auuc": -0.0008295804187341741,
+        "total_incremental_retained": 20.186227804243572,
+        "uplift_at_10": -0.004986532721846126,
+        "uplift_at_20": -0.004631590248907025,
+        "uplift_at_30": -0.006413360408205726,
+        "uplift_at_50": -0.0033966551773569886,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0001,
+            "model_incremental": 0.0,
+            "random_incremental": 0.002121293380017189,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0528,
+            "model_incremental": 3.196581196581235,
+            "random_incremental": 1.0648892767686289,
+            "uplift_rate": 0.008302808302808273
+          },
+          {
+            "fraction": 0.1054,
+            "model_incremental": -6.734439834024897,
+            "random_incremental": 2.1276572601572408,
+            "uplift_rate": -0.008837847551213751
+          },
+          {
+            "fraction": 0.1579,
+            "model_incremental": -0.2651933701656617,
+            "random_incremental": 3.1883039501658357,
+            "uplift_rate": -0.00023242188445726786
+          },
+          {
+            "fraction": 0.2106,
+            "model_incremental": -7.899408284023821,
+            "random_incremental": 4.251071933554447,
+            "uplift_rate": -0.005276825841031174
+          },
+          {
+            "fraction": 0.2632,
+            "model_incremental": -12.6328125,
+            "random_incremental": 5.313839916943058,
+            "uplift_rate": -0.00677362600536191
+          },
+          {
+            "fraction": 0.3159,
+            "model_incremental": -13.651715039577994,
+            "random_incremental": 6.376607900331671,
+            "uplift_rate": -0.006072826974901191
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": -15.798440979955558,
+            "random_incremental": 7.439375883720283,
+            "uplift_rate": -0.006055362583348267
+          },
+          {
+            "fraction": 0.4211,
+            "model_incremental": -11.188247011952171,
+            "random_incremental": 8.500022573728877,
+            "uplift_rate": -0.0037256899806701327
+          },
+          {
+            "fraction": 0.4737,
+            "model_incremental": -9.08156028368785,
+            "random_incremental": 9.56279055711749,
+            "uplift_rate": -0.002686852154937247
+          },
+          {
+            "fraction": 0.5264,
+            "model_incremental": -13.760608486789351,
+            "random_incremental": 10.6255585405061,
+            "uplift_rate": -0.0036597362996780847
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": -13.726224783861653,
+            "random_incremental": 11.688326523894712,
+            "uplift_rate": -0.003329991456541004
+          },
+          {
+            "fraction": 0.6316,
+            "model_incremental": -7.675567423230859,
+            "random_incremental": 12.748973213903307,
+            "uplift_rate": -0.0017011452622409662
+          },
+          {
+            "fraction": 0.6842,
+            "model_incremental": -4.073631214600937,
+            "random_incremental": 13.81174119729192,
+            "uplift_rate": -0.0008276373861439978
+          },
+          {
+            "fraction": 0.7369,
+            "model_incremental": -2.905484247374261,
+            "random_incremental": 14.87450918068053,
+            "uplift_rate": -0.000548411522720782
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": -6.221306974190156,
+            "random_incremental": 15.937277164069142,
+            "uplift_rate": -0.001092991386892117
+          },
+          {
+            "fraction": 0.8422,
+            "model_incremental": -3.426364572605962,
+            "random_incremental": 17.000045147457755,
+            "uplift_rate": -0.0005642892906135843
+          },
+          {
+            "fraction": 0.8947,
+            "model_incremental": 0.1886792452833106,
+            "random_incremental": 18.060691837466347,
+            "uplift_rate": 2.926620835785876e-05
+          },
+          {
+            "fraction": 0.9474,
+            "model_incremental": 10.813443072702285,
+            "random_incremental": 19.12345982085496,
+            "uplift_rate": 0.0015836911354280003
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 20.186227804243572,
+            "random_incremental": 20.186227804243572,
+            "uplift_rate": 0.0028009196342783094
+          }
+        ],
+        "treated_count": 7207,
+        "control_count": 2309,
+        "ate_estimate": -0.00885177065170184,
+        "ate_ci_lower": -0.009602919835349498,
+        "ate_ci_upper": -0.008100621468054183,
+        "dr_policy_value": 0.9632654489703019,
+        "dr_treat_none_value": 0.9648604465177537,
+        "dr_treat_all_value": 0.9665307036897111,
+        "dr_gain_over_none": -0.0015949975474518485,
+        "dr_gain_over_all": -0.003265254719409194,
+        "target_rate": 0.2959226565783943
+      },
+      "test": {
+        "qini_coefficient": 0.003595322937498499,
+        "auuc": 0.005995376341929168,
+        "total_incremental_retained": 4.620450606585791,
+        "uplift_at_10": 0.03212765957446806,
+        "uplift_at_20": 0.027797915156363318,
+        "uplift_at_30": 0.026007139214686337,
+        "uplift_at_50": 0.012836745278701489,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0004,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0019413658010864671,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0529,
+            "model_incremental": 2.6923076923076934,
+            "random_incremental": 0.24461209093689484,
+            "uplift_rate": 0.026923076923076827
+          },
+          {
+            "fraction": 0.1055,
+            "model_incremental": 9.679245283018872,
+            "random_incremental": 0.4872828160727032,
+            "uplift_rate": 0.048885077186964
+          },
+          {
+            "fraction": 0.1584,
+            "model_incremental": 10.704545454545439,
+            "random_incremental": 0.731894907009598,
+            "uplift_rate": 0.03703994966970747
+          },
+          {
+            "fraction": 0.2109,
+            "model_incremental": 10.191304347826076,
+            "random_incremental": 0.9745656321454064,
+            "uplift_rate": 0.026334119761824537
+          },
+          {
+            "fraction": 0.2634,
+            "model_incremental": 13.908450704225345,
+            "random_incremental": 1.2172363572812148,
+            "uplift_rate": 0.028677217946856404
+          },
+          {
+            "fraction": 0.316,
+            "model_incremental": 13.252873563218373,
+            "random_incremental": 1.459907082417023,
+            "uplift_rate": 0.02292884699518749
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 11.686915887850432,
+            "random_incremental": 1.7025778075528317,
+            "uplift_rate": 0.01762732411440493
+          },
+          {
+            "fraction": 0.4214,
+            "model_incremental": 11.310483870967687,
+            "random_incremental": 1.9471898984897265,
+            "uplift_rate": 0.01498077333903014
+          },
+          {
+            "fraction": 0.4739,
+            "model_incremental": 11.608695652173878,
+            "random_incremental": 2.1898606236255347,
+            "uplift_rate": 0.01362522963870183
+          },
+          {
+            "fraction": 0.5265,
+            "model_incremental": 11.66339869281046,
+            "random_incremental": 2.4325313487613434,
+            "uplift_rate": 0.012316154902651033
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 13.80952380952374,
+            "random_incremental": 2.6752020738971516,
+            "uplift_rate": 0.013252901928525795
+          },
+          {
+            "fraction": 0.6319,
+            "model_incremental": 14.782608695652243,
+            "random_incremental": 2.919814164834046,
+            "uplift_rate": 0.01301285976729949
+          },
+          {
+            "fraction": 0.6845,
+            "model_incremental": 16.827067669172948,
+            "random_incremental": 3.1624848899698548,
+            "uplift_rate": 0.013680542820465824
+          },
+          {
+            "fraction": 0.737,
+            "model_incremental": 11.270588235294099,
+            "random_incremental": 3.4051556151056634,
+            "uplift_rate": 0.008480502810605084
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 11.932608695652107,
+            "random_incremental": 3.6478263402414712,
+            "uplift_rate": 0.008409167509268567
+          },
+          {
+            "fraction": 0.842,
+            "model_incremental": 13.07755102040801,
+            "random_incremental": 3.89049706537728,
+            "uplift_rate": 0.00863774836222464
+          },
+          {
+            "fraction": 0.895,
+            "model_incremental": 6.662790697674609,
+            "random_incremental": 4.135109156314175,
+            "uplift_rate": 0.0041281231088441395
+          },
+          {
+            "fraction": 0.9475,
+            "model_incremental": 11.323529411764866,
+            "random_incremental": 4.377779881449983,
+            "uplift_rate": 0.006618076804070561
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 4.620450606585791,
+            "random_incremental": 4.620450606585791,
+            "uplift_rate": 0.002562645927113638
+          }
+        ],
+        "treated_count": 1803,
+        "control_count": 577,
+        "ate_estimate": -0.00919046354188303,
+        "ate_ci_lower": -0.010691778777429467,
+        "ate_ci_upper": -0.007689148306336591,
+        "dr_policy_value": 0.9727330446560146,
+        "dr_treat_none_value": 0.96497057336247,
+        "dr_treat_all_value": 0.9663266274832147,
+        "dr_gain_over_none": 0.0077624712935445705,
+        "dr_gain_over_all": 0.006406417172799883,
+        "target_rate": 0.2718487394957983
+      }
+    },
+    "x_learner": {
+      "model_name": "x_learner",
+      "display_name": "X-Learner (Propensity-Weighted)",
+      "model_family": "uplift",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "stage1": "LGBMClassifier",
+        "stage2": "LGBMRegressor"
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/uplift_x_learner.joblib",
+      "training_time_sec": 158.95,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "qini_coefficient": -0.0013076686363024995,
+        "auuc": -0.00030240787538774334,
+        "total_incremental_retained": 20.186227804243572,
+        "uplift_at_10": 0.007425882886457735,
+        "uplift_at_20": -0.013504336976192688,
+        "uplift_at_30": -0.008530605392199408,
+        "uplift_at_50": -0.0038115651922315807,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0001,
+            "model_incremental": 0.0,
+            "random_incremental": 0.002121293380017189,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0528,
+            "model_incremental": 0.06382978723405586,
+            "random_incremental": 1.0648892767686289,
+            "uplift_rate": 0.0001564455569461609
+          },
+          {
+            "fraction": 0.1054,
+            "model_incremental": 5.297435897435776,
+            "random_incremental": 2.1276572601572408,
+            "uplift_rate": 0.006556232546331642
+          },
+          {
+            "fraction": 0.1579,
+            "model_incremental": -6.126245847176051,
+            "random_incremental": 3.1883039501658357,
+            "uplift_rate": -0.005096710355387835
+          },
+          {
+            "fraction": 0.2106,
+            "model_incremental": -13.777251184834086,
+            "random_incremental": 4.251071933554447,
+            "uplift_rate": -0.00870875548978145
+          },
+          {
+            "fraction": 0.2632,
+            "model_incremental": -19.88090737240077,
+            "random_incremental": 5.313839916943058,
+            "uplift_rate": -0.01006118794149835
+          },
+          {
+            "fraction": 0.3159,
+            "model_incremental": -7.622119815668157,
+            "random_incremental": 6.376607900331671,
+            "uplift_rate": -0.0032365689238506024
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": -11.883720930232812,
+            "random_incremental": 7.439375883720283,
+            "uplift_rate": -0.004348233051676753
+          },
+          {
+            "fraction": 0.4211,
+            "model_incremental": -14.052338530066663,
+            "random_incremental": 8.500022573728877,
+            "uplift_rate": -0.004519890167277829
+          },
+          {
+            "fraction": 0.4737,
+            "model_incremental": -8.50666666666666,
+            "random_incremental": 9.56279055711749,
+            "uplift_rate": -0.0024599961442066665
+          },
+          {
+            "fraction": 0.5264,
+            "model_incremental": -17.56827820186618,
+            "random_incremental": 10.6255585405061,
+            "uplift_rate": -0.004587017807275662
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": -6.501533742331503,
+            "random_incremental": 11.688326523894712,
+            "uplift_rate": -0.0015457759729745613
+          },
+          {
+            "fraction": 0.6316,
+            "model_incremental": 0.8514365802384418,
+            "random_incremental": 12.748973213903307,
+            "uplift_rate": 0.00018578149252412857
+          },
+          {
+            "fraction": 0.6842,
+            "model_incremental": -4.179536679536795,
+            "random_incremental": 13.81174119729192,
+            "uplift_rate": -0.0008431584989987417
+          },
+          {
+            "fraction": 0.7369,
+            "model_incremental": -3.621589561091241,
+            "random_incremental": 14.87450918068053,
+            "uplift_rate": -0.000679983019356234
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 2.3214285714284415,
+            "random_incremental": 15.937277164069142,
+            "uplift_rate": 0.00040776893929883595
+          },
+          {
+            "fraction": 0.8422,
+            "model_incremental": 15.20579110651488,
+            "random_incremental": 17.000045147457755,
+            "uplift_rate": 0.0025009524846242304
+          },
+          {
+            "fraction": 0.8947,
+            "model_incremental": 24.9563318777291,
+            "random_incremental": 18.060691837466347,
+            "uplift_rate": 0.003867399950058803
+          },
+          {
+            "fraction": 0.9474,
+            "model_incremental": 22.24141090242756,
+            "random_incremental": 19.12345982085496,
+            "uplift_rate": 0.0032554758346644563
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 20.186227804243572,
+            "random_incremental": 20.186227804243572,
+            "uplift_rate": 0.0028009196342783094
+          }
+        ],
+        "treated_count": 7207,
+        "control_count": 2309,
+        "ate_estimate": 0.007866546097566424,
+        "ate_ci_lower": 0.007211380672701386,
+        "ate_ci_upper": 0.008521711522431462,
+        "dr_policy_value": 0.9621694598336188,
+        "dr_treat_none_value": 0.9648604465177537,
+        "dr_treat_all_value": 0.9665307036897111,
+        "dr_gain_over_none": -0.0026909866841349217,
+        "dr_gain_over_all": -0.004361243856092267,
+        "target_rate": 0.5373055905842791
+      },
+      "test": {
+        "qini_coefficient": 0.004856399963428361,
+        "auuc": 0.007695589251259203,
+        "total_incremental_retained": 4.620450606585791,
+        "uplift_at_10": 0.0072796934865900775,
+        "uplift_at_20": 0.017137096774193505,
+        "uplift_at_30": 0.02720588235294119,
+        "uplift_at_50": 0.017610674445614816,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0004,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0019413658010864671,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0529,
+            "model_incremental": 0.875,
+            "random_incremental": 0.24461209093689484,
+            "uplift_rate": 0.009308510638297851
+          },
+          {
+            "fraction": 0.1055,
+            "model_incremental": 1.5500000000000114,
+            "random_incremental": 0.4872828160727032,
+            "uplift_rate": 0.008115183246073299
+          },
+          {
+            "fraction": 0.1584,
+            "model_incremental": 6.268817204301058,
+            "random_incremental": 0.731894907009598,
+            "uplift_rate": 0.022073300015144626
+          },
+          {
+            "fraction": 0.2109,
+            "model_incremental": 10.112000000000023,
+            "random_incremental": 0.9745656321454064,
+            "uplift_rate": 0.02682228116710883
+          },
+          {
+            "fraction": 0.2634,
+            "model_incremental": 14.356164383561634,
+            "random_incremental": 1.2172363572812148,
+            "uplift_rate": 0.029846495599920253
+          },
+          {
+            "fraction": 0.316,
+            "model_incremental": 13.600000000000023,
+            "random_incremental": 1.459907082417023,
+            "uplift_rate": 0.023776223776223793
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 19.603864734299464,
+            "random_incremental": 1.7025778075528317,
+            "uplift_rate": 0.029259499603432104
+          },
+          {
+            "fraction": 0.4214,
+            "model_incremental": 18.784810126582215,
+            "random_incremental": 1.9471898984897265,
+            "uplift_rate": 0.02452325081799256
+          },
+          {
+            "fraction": 0.4739,
+            "model_incremental": 15.582417582417634,
+            "random_incremental": 2.1898606236255347,
+            "uplift_rate": 0.018225049803997084
+          },
+          {
+            "fraction": 0.5265,
+            "model_incremental": 12.058631921824144,
+            "random_incremental": 2.4325313487613434,
+            "uplift_rate": 0.012746968204888076
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 18.847058823529437,
+            "random_incremental": 2.6752020738971516,
+            "uplift_rate": 0.018157089425365536
+          },
+          {
+            "fraction": 0.6319,
+            "model_incremental": 20.109890109890102,
+            "random_incremental": 2.919814164834046,
+            "uplift_rate": 0.01764025448235973
+          },
+          {
+            "fraction": 0.6845,
+            "model_incremental": 21.888059701492466,
+            "random_incremental": 3.1624848899698548,
+            "uplift_rate": 0.017838679463319074
+          },
+          {
+            "fraction": 0.737,
+            "model_incremental": 22.435779816513786,
+            "random_incremental": 3.4051556151056634,
+            "uplift_rate": 0.017022594701452065
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 19.10799136069113,
+            "random_incremental": 3.6478263402414712,
+            "uplift_rate": 0.013494344181279039
+          },
+          {
+            "fraction": 0.842,
+            "model_incremental": 17.024590163934363,
+            "random_incremental": 3.89049706537728,
+            "uplift_rate": 0.011229940741381506
+          },
+          {
+            "fraction": 0.895,
+            "model_incremental": 12.278529980657822,
+            "random_incremental": 4.135109156314175,
+            "uplift_rate": 0.007612231854096541
+          },
+          {
+            "fraction": 0.9475,
+            "model_incremental": 12.943738656987307,
+            "random_incremental": 4.377779881449983,
+            "uplift_rate": 0.00759609076114276
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 4.620450606585791,
+            "random_incremental": 4.620450606585791,
+            "uplift_rate": 0.002562645927113638
+          }
+        ],
+        "treated_count": 1803,
+        "control_count": 577,
+        "ate_estimate": 0.005150074569145278,
+        "ate_ci_lower": 0.0039174940627723824,
+        "ate_ci_upper": 0.006382655075518173,
+        "dr_policy_value": 0.9734106976892855,
+        "dr_treat_none_value": 0.96497057336247,
+        "dr_treat_all_value": 0.9663266274832147,
+        "dr_gain_over_none": 0.008440124326815401,
+        "dr_gain_over_all": 0.007084070206070714,
+        "target_rate": 0.5
+      }
+    },
+    "uplift_random_forest": {
+      "model_name": "uplift_random_forest",
+      "display_name": "Uplift Random Forest (Honest GRF)",
+      "model_family": "uplift",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "honest": true
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/uplift_uplift_random_forest.joblib",
+      "training_time_sec": 838.09,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "qini_coefficient": -0.00032381098030348054,
+        "auuc": 0.0009690161780239837,
+        "total_incremental_retained": 20.186227804243572,
+        "uplift_at_10": -0.013048700589648465,
+        "uplift_at_20": 0.008176636827231243,
+        "uplift_at_30": -0.0009378193972542359,
+        "uplift_at_50": 0.001007176688518463,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0001,
+            "model_incremental": 0.0,
+            "random_incremental": 0.002121293380017189,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0528,
+            "model_incremental": 3.527559055118104,
+            "random_incremental": 1.0648892767686289,
+            "uplift_rate": 0.009406824146981574
+          },
+          {
+            "fraction": 0.1054,
+            "model_incremental": -9.410788381742691,
+            "random_incremental": 2.1276572601572408,
+            "uplift_rate": -0.012350115986539012
+          },
+          {
+            "fraction": 0.1579,
+            "model_incremental": 0.017045454545495886,
+            "random_incremental": 3.1883039501658357,
+            "uplift_rate": 1.4809256772774226e-05
+          },
+          {
+            "fraction": 0.2106,
+            "model_incremental": 7.960000000000036,
+            "random_incremental": 4.251071933554447,
+            "uplift_rate": 0.005122265122265102
+          },
+          {
+            "fraction": 0.2632,
+            "model_incremental": -9.367417677642834,
+            "random_incremental": 5.313839916943058,
+            "uplift_rate": -0.004858619127408148
+          },
+          {
+            "fraction": 0.3159,
+            "model_incremental": 7.283453237409958,
+            "random_incremental": 6.376607900331671,
+            "uplift_rate": 0.0031516457106923745
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 4.811111111111131,
+            "random_incremental": 7.439375883720283,
+            "uplift_rate": 0.0017838750875458498
+          },
+          {
+            "fraction": 0.4211,
+            "model_incremental": 5.340958605664127,
+            "random_incremental": 8.500022573728877,
+            "uplift_rate": 0.001729025123232364
+          },
+          {
+            "fraction": 0.4737,
+            "model_incremental": 3.115568290353167,
+            "random_incremental": 9.56279055711749,
+            "uplift_rate": 0.0009001930916940903
+          },
+          {
+            "fraction": 0.5264,
+            "model_incremental": 11.485080988917161,
+            "random_incremental": 10.6255585405061,
+            "uplift_rate": 0.0029940252838678294
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 9.577335375191524,
+            "random_incremental": 11.688326523894712,
+            "uplift_rate": 0.0022781482814442366
+          },
+          {
+            "fraction": 0.6316,
+            "model_incremental": 6.303198887343569,
+            "random_incremental": 12.748973213903307,
+            "uplift_rate": 0.001378652425053306
+          },
+          {
+            "fraction": 0.6842,
+            "model_incremental": 14.394702842377228,
+            "random_incremental": 13.81174119729192,
+            "uplift_rate": 0.0029004035547808282
+          },
+          {
+            "fraction": 0.7369,
+            "model_incremental": 8.471428571428987,
+            "random_incremental": 14.87450918068053,
+            "uplift_rate": 0.0015887900546565081
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 14.012048192770635,
+            "random_incremental": 15.937277164069142,
+            "uplift_rate": 0.002463873429360053
+          },
+          {
+            "fraction": 0.8422,
+            "model_incremental": 10.492827868852146,
+            "random_incremental": 17.000045147457755,
+            "uplift_rate": 0.0017309184871087124
+          },
+          {
+            "fraction": 0.8947,
+            "model_incremental": 21.180501930502032,
+            "random_incremental": 18.060691837466347,
+            "uplift_rate": 0.003287876735563744
+          },
+          {
+            "fraction": 0.9474,
+            "model_incremental": 21.913557779800612,
+            "random_incremental": 19.12345982085496,
+            "uplift_rate": 0.0032145456622854063
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 20.186227804243572,
+            "random_incremental": 20.186227804243572,
+            "uplift_rate": 0.0028009196342783094
+          }
+        ],
+        "treated_count": 7207,
+        "control_count": 2309,
+        "ate_estimate": 0.00380917008478197,
+        "ate_ci_lower": 0.003651905604952821,
+        "ate_ci_upper": 0.003966434564611119,
+        "dr_policy_value": 0.9628464227969135,
+        "dr_treat_none_value": 0.9648604465177537,
+        "dr_treat_all_value": 0.9665307036897111,
+        "dr_gain_over_none": -0.0020140237208402523,
+        "dr_gain_over_all": -0.003684280892797598,
+        "target_rate": 0.619588062211013
+      },
+      "test": {
+        "qini_coefficient": 0.002893105053160552,
+        "auuc": 0.005102647894084153,
+        "total_incremental_retained": 4.620450606585791,
+        "uplift_at_10": 0.0340136054421768,
+        "uplift_at_20": 0.029170179453209655,
+        "uplift_at_30": 0.034798534798534786,
+        "uplift_at_50": 0.0108404746085905,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0004,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0019413658010864671,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0529,
+            "model_incremental": 1.1176470588235219,
+            "random_incremental": 0.24461209093689484,
+            "uplift_rate": 0.012148337595907943
+          },
+          {
+            "fraction": 0.1055,
+            "model_incremental": 4.686274509803923,
+            "random_incremental": 0.4872828160727032,
+            "uplift_rate": 0.023431372549019613
+          },
+          {
+            "fraction": 0.1584,
+            "model_incremental": 12.0,
+            "random_incremental": 0.731894907009598,
+            "uplift_rate": 0.04137931034482756
+          },
+          {
+            "fraction": 0.2109,
+            "model_incremental": 13.785123966942137,
+            "random_incremental": 0.9745656321454064,
+            "uplift_rate": 0.0361814277347563
+          },
+          {
+            "fraction": 0.2634,
+            "model_incremental": 16.9795918367347,
+            "random_incremental": 1.2172363572812148,
+            "uplift_rate": 0.03537414965986396
+          },
+          {
+            "fraction": 0.316,
+            "model_incremental": 16.217877094972096,
+            "random_incremental": 1.459907082417023,
+            "uplift_rate": 0.028303450427525467
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 13.077625570776263,
+            "random_incremental": 1.7025778075528317,
+            "uplift_rate": 0.01987481089783627
+          },
+          {
+            "fraction": 0.4214,
+            "model_incremental": 10.662698412698433,
+            "random_incremental": 1.9471898984897265,
+            "uplift_rate": 0.014198000549531797
+          },
+          {
+            "fraction": 0.4739,
+            "model_incremental": 9.759717314487716,
+            "random_incremental": 2.1898606236255347,
+            "uplift_rate": 0.011549961318920277
+          },
+          {
+            "fraction": 0.5265,
+            "model_incremental": 11.38436482084694,
+            "random_incremental": 2.4325313487613434,
+            "uplift_rate": 0.012034212284193324
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 10.384615384615358,
+            "random_incremental": 2.6752020738971516,
+            "uplift_rate": 0.009985207100591809
+          },
+          {
+            "fraction": 0.6319,
+            "model_incremental": 9.385026737967792,
+            "random_incremental": 2.919814164834046,
+            "uplift_rate": 0.008305333396431802
+          },
+          {
+            "fraction": 0.6845,
+            "model_incremental": 9.044226044226207,
+            "random_incremental": 3.1624848899698548,
+            "uplift_rate": 0.007401166975635087
+          },
+          {
+            "fraction": 0.737,
+            "model_incremental": 5.63087248322131,
+            "random_incremental": 3.4051556151056634,
+            "uplift_rate": 0.0043082421447754315
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 5.054621848739316,
+            "random_incremental": 3.6478263402414712,
+            "uplift_rate": 0.0036027240546967487
+          },
+          {
+            "fraction": 0.842,
+            "model_incremental": 8.697813121272475,
+            "random_incremental": 3.89049706537728,
+            "uplift_rate": 0.0057946789615406225
+          },
+          {
+            "fraction": 0.895,
+            "model_incremental": 3.786516853932426,
+            "random_incremental": 4.135109156314175,
+            "uplift_rate": 0.002372504294443911
+          },
+          {
+            "fraction": 0.9475,
+            "model_incremental": 6.115107913669135,
+            "random_incremental": 4.377779881449983,
+            "uplift_rate": 0.003599239501865248
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 4.620450606585791,
+            "random_incremental": 4.620450606585791,
+            "uplift_rate": 0.002562645927113638
+          }
+        ],
+        "treated_count": 1803,
+        "control_count": 577,
+        "ate_estimate": 0.003169363482505411,
+        "ate_ci_lower": 0.002884196138292675,
+        "ate_ci_upper": 0.0034545308267181474,
+        "dr_policy_value": 0.9674867076407323,
+        "dr_treat_none_value": 0.96497057336247,
+        "dr_treat_all_value": 0.9663266274832147,
+        "dr_gain_over_none": 0.0025161342782622498,
+        "dr_gain_over_all": 0.0011600801575175623,
+        "target_rate": 0.6323529411764706
+      }
+    },
+    "causal_forest_dml": {
+      "model_name": "causal_forest_dml",
+      "display_name": "Causal Forest DML (EconML)",
+      "model_family": "causal",
+      "version": "1.0.0",
+      "hyperparameters": {
+        "cv": 5,
+        "n_estimators": 240,
+        "max_depth": 10,
+        "honest": true
+      },
+      "artifact_path": "/Users/padmanaban/Movies/Customer Churn Prediction Using Causal Forest and Uplift Modelling/backend/artifacts/models/uplift_causal_forest_dml.joblib",
+      "training_time_sec": 1078.718,
+      "train_samples": 9516,
+      "test_samples": 2380,
+      "cv_oof": {
+        "qini_coefficient": -0.0014113895832329436,
+        "auuc": -0.00046209585752869957,
+        "total_incremental_retained": 20.186227804243572,
+        "uplift_at_10": -0.008650137741046837,
+        "uplift_at_20": -0.01028037102000412,
+        "uplift_at_30": -0.007995603553215713,
+        "uplift_at_50": -0.0021672217421278006,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0001,
+            "model_incremental": 0.0,
+            "random_incremental": 0.002121293380017189,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0528,
+            "model_incremental": -1.78125,
+            "random_incremental": 1.0648892767686289,
+            "uplift_rate": -0.0047627005347593565
+          },
+          {
+            "fraction": 0.1054,
+            "model_incremental": -5.896103896103909,
+            "random_incremental": 2.1276572601572408,
+            "uplift_rate": -0.007637440279927299
+          },
+          {
+            "fraction": 0.1579,
+            "model_incremental": -10.902439024390333,
+            "random_incremental": 3.1883039501658357,
+            "uplift_rate": -0.009614143760485194
+          },
+          {
+            "fraction": 0.2106,
+            "model_incremental": -12.452138492871654,
+            "random_incremental": 4.251071933554447,
+            "uplift_rate": -0.008230098144660802
+          },
+          {
+            "fraction": 0.2632,
+            "model_incremental": -18.360601001669465,
+            "random_incremental": 5.313839916943058,
+            "uplift_rate": -0.009633054040749989
+          },
+          {
+            "fraction": 0.3159,
+            "model_incremental": -13.195622435020596,
+            "random_incremental": 6.376607900331671,
+            "uplift_rate": -0.005800273597811212
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": -18.85311398354861,
+            "random_incremental": 7.439375883720283,
+            "uplift_rate": -0.007098310987781908
+          },
+          {
+            "fraction": 0.4211,
+            "model_incremental": -10.245263157894897,
+            "random_incremental": 8.500022573728877,
+            "uplift_rate": -0.003351410911970776
+          },
+          {
+            "fraction": 0.4737,
+            "model_incremental": -4.42139534883745,
+            "random_incremental": 9.56279055711749,
+            "uplift_rate": -0.0012879100928742115
+          },
+          {
+            "fraction": 0.5264,
+            "model_incremental": -6.229235880398846,
+            "random_incremental": 10.6255585405061,
+            "uplift_rate": -0.0016371184968196895
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": -1.534743202417303,
+            "random_incremental": 11.688326523894712,
+            "uplift_rate": -0.0003666371721015027
+          },
+          {
+            "fraction": 0.6316,
+            "model_incremental": 10.852879944482993,
+            "random_incremental": 12.748973213903307,
+            "uplift_rate": 0.002375329381589575
+          },
+          {
+            "fraction": 0.6842,
+            "model_incremental": 11.339069471000585,
+            "random_incremental": 13.81174119729192,
+            "uplift_rate": 0.0022944292737758776
+          },
+          {
+            "fraction": 0.7369,
+            "model_incremental": 1.9478054567016443,
+            "random_incremental": 14.87450918068053,
+            "uplift_rate": 0.00036571638315852084
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 6.268656716418263,
+            "random_incremental": 15.937277164069142,
+            "uplift_rate": 0.001098993112976454
+          },
+          {
+            "fraction": 0.8422,
+            "model_incremental": 6.100823045267134,
+            "random_incremental": 17.000045147457755,
+            "uplift_rate": 0.0010050779316750358
+          },
+          {
+            "fraction": 0.8947,
+            "model_incremental": 3.2347826086961504,
+            "random_incremental": 18.060691837466347,
+            "uplift_rate": 0.0005019836450489423
+          },
+          {
+            "fraction": 0.9474,
+            "model_incremental": -4.599360438556687,
+            "random_incremental": 19.12345982085496,
+            "uplift_rate": -0.0006738002400463738
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 20.186227804243572,
+            "random_incremental": 20.186227804243572,
+            "uplift_rate": 0.0028009196342783094
+          }
+        ],
+        "treated_count": 7207,
+        "control_count": 2309,
+        "ate_estimate": 0.001977365528584127,
+        "ate_ci_lower": 0.0018673563028200866,
+        "ate_ci_upper": 0.002087374754348167,
+        "dr_policy_value": 0.9659588241264281,
+        "dr_treat_none_value": 0.9648604465177537,
+        "dr_treat_all_value": 0.9665307036897111,
+        "dr_gain_over_none": 0.0010983776086743724,
+        "dr_gain_over_all": -0.0005718795632829732,
+        "target_rate": 0.6806431273644389
+      },
+      "test": {
+        "qini_coefficient": 0.002810482969281395,
+        "auuc": 0.00495604027522245,
+        "total_incremental_retained": 4.620450606585791,
+        "uplift_at_10": -0.0075585789871505105,
+        "uplift_at_20": 0.006808510638297904,
+        "uplift_at_30": 0.020297729727322356,
+        "uplift_at_50": 0.018406593406593452,
+        "qini_curve": [
+          {
+            "fraction": 0.0,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0,
+            "uplift_rate": 0.0
+          },
+          {
+            "fraction": 0.0004,
+            "model_incremental": 0.0,
+            "random_incremental": 0.0019413658010864671,
+            "uplift_rate": 1.0
+          },
+          {
+            "fraction": 0.0529,
+            "model_incremental": -2.1538461538461604,
+            "random_incremental": 0.24461209093689484,
+            "uplift_rate": -0.021538461538461617
+          },
+          {
+            "fraction": 0.1055,
+            "model_incremental": -1.9399999999999693,
+            "random_incremental": 0.4872828160727032,
+            "uplift_rate": -0.009651741293532301
+          },
+          {
+            "fraction": 0.1584,
+            "model_incremental": 2.48051948051949,
+            "random_incremental": 0.731894907009598,
+            "uplift_rate": 0.008268398268398314
+          },
+          {
+            "fraction": 0.2109,
+            "model_incremental": 1.6330275229357767,
+            "random_incremental": 0.9745656321454064,
+            "uplift_rate": 0.00415528631790274
+          },
+          {
+            "fraction": 0.2634,
+            "model_incremental": 8.307142857142821,
+            "random_incremental": 1.2172363572812148,
+            "uplift_rate": 0.017057788207685554
+          },
+          {
+            "fraction": 0.316,
+            "model_incremental": 12.238095238095184,
+            "random_incremental": 1.459907082417023,
+            "uplift_rate": 0.02095564253098503
+          },
+          {
+            "fraction": 0.3685,
+            "model_incremental": 16.004999999999995,
+            "random_incremental": 1.7025778075528317,
+            "uplift_rate": 0.02364106351550954
+          },
+          {
+            "fraction": 0.4214,
+            "model_incremental": 14.25,
+            "random_incremental": 1.9471898984897265,
+            "uplift_rate": 0.018578878748370276
+          },
+          {
+            "fraction": 0.4739,
+            "model_incremental": 13.706319702602173,
+            "random_incremental": 2.1898606236255347,
+            "uplift_rate": 0.015956134694531054
+          },
+          {
+            "fraction": 0.5265,
+            "model_incremental": 14.28282828282829,
+            "random_incremental": 2.4325313487613434,
+            "uplift_rate": 0.014940196948565188
+          },
+          {
+            "fraction": 0.579,
+            "model_incremental": 12.018292682926813,
+            "random_incremental": 2.6752020738971516,
+            "uplift_rate": 0.011445993031358959
+          },
+          {
+            "fraction": 0.6319,
+            "model_incremental": 9.148760330578398,
+            "random_incremental": 2.919814164834046,
+            "uplift_rate": 0.008018194855897054
+          },
+          {
+            "fraction": 0.6845,
+            "model_incremental": 8.152284263959473,
+            "random_incremental": 3.1624848899698548,
+            "uplift_rate": 0.006601039889845617
+          },
+          {
+            "fraction": 0.737,
+            "model_incremental": 12.252900232018419,
+            "random_incremental": 3.4051556151056634,
+            "uplift_rate": 0.009261451422538647
+          },
+          {
+            "fraction": 0.7895,
+            "model_incremental": 13.17105263157896,
+            "random_incremental": 3.6478263402414712,
+            "uplift_rate": 0.009255834597033719
+          },
+          {
+            "fraction": 0.842,
+            "model_incremental": 9.222222222222172,
+            "random_incremental": 3.89049706537728,
+            "uplift_rate": 0.0060752452056800355
+          },
+          {
+            "fraction": 0.895,
+            "model_incremental": 8.8828125,
+            "random_incremental": 4.135109156314175,
+            "uplift_rate": 0.005489995364647671
+          },
+          {
+            "fraction": 0.9475,
+            "model_incremental": 10.299270072992613,
+            "random_incremental": 4.377779881449983,
+            "uplift_rate": 0.006033550130634224
+          },
+          {
+            "fraction": 1.0,
+            "model_incremental": 4.620450606585791,
+            "random_incremental": 4.620450606585791,
+            "uplift_rate": 0.002562645927113638
+          }
+        ],
+        "treated_count": 1803,
+        "control_count": 577,
+        "ate_estimate": 0.0024882569217028385,
+        "ate_ci_lower": -0.024285341851497486,
+        "ate_ci_upper": 0.029261855694903173,
+        "dr_policy_value": 0.9709612031519727,
+        "dr_treat_none_value": 0.96497057336247,
+        "dr_treat_all_value": 0.9663266274832147,
+        "dr_gain_over_none": 0.0059906297895025995,
+        "dr_gain_over_all": 0.004634575668757912,
+        "target_rate": 0.7180672268907563
+      }
+    }
+  },
+  "propensity_diagnostics": {
+    "oof_roc_auc": 0.650344153760813,
+    "test_roc_auc": 0.6387399779493257,
+    "oof_brier_score": 0.17468926260021272,
+    "quantiles_oof": {
+      "min": 0.34729421314592596,
+      "p05": 0.5777601116542237,
+      "p25": 0.6931652428491403,
+      "p50": 0.7724191856082561,
+      "p75": 0.8348344272572668,
+      "p95": 0.9139495438130959,
+      "max": 0.9723111655286547
+    },
+    "positivity_violations_below_005": 0,
+    "positivity_violations_above_095": 81,
+    "covariate_balance": {
+      "mean_abs_smd_unweighted": 0.0369,
+      "mean_abs_smd_ipw": 0.0209,
+      "max_smd_unweighted": 0.3798,
+      "max_smd_ipw": 0.0959,
+      "top_imbalanced_features": [
+        {
+          "feature": "FACTOR18=V7",
+          "smd_unweighted": 0.3798,
+          "smd_ipw": 0.0626
+        },
+        {
+          "feature": "FACTOR4=V10",
+          "smd_unweighted": 0.331,
+          "smd_ipw": 0.0899
+        },
+        {
+          "feature": "PC8",
+          "smd_unweighted": 0.238,
+          "smd_ipw": 0.0555
+        },
+        {
+          "feature": "FACTOR6=V10",
+          "smd_unweighted": 0.1985,
+          "smd_ipw": 0.0959
+        },
+        {
+          "feature": "FACTOR18=V2",
+          "smd_unweighted": 0.1886,
+          "smd_ipw": 0.0175
+        },
+        {
+          "feature": "PC28",
+          "smd_unweighted": 0.1811,
+          "smd_ipw": 0.0754
+        },
+        {
+          "feature": "FACTOR4=V7",
+          "smd_unweighted": 0.1761,
+          "smd_ipw": 0.0338
+        },
+        {
+          "feature": "FACTOR4=V16",
+          "smd_unweighted": 0.1533,
+          "smd_ipw": 0.0493
+        },
+        {
+          "feature": "FACTOR2=V10",
+          "smd_unweighted": 0.1521,
+          "smd_ipw": 0.0353
+        },
+        {
+          "feature": "FACTOR18=V6",
+          "smd_unweighted": 0.1505,
+          "smd_ipw": 0.0468
+        },
+        {
+          "feature": "FACTOR18=V4",
+          "smd_unweighted": 0.139,
+          "smd_ipw": 0.022
+        },
+        {
+          "feature": "FACTOR4=V12",
+          "smd_unweighted": 0.1386,
+          "smd_ipw": 0.0222
+        },
+        {
+          "feature": "PC2",
+          "smd_unweighted": 0.1245,
+          "smd_ipw": 0.0001
+        },
+        {
+          "feature": "PC1",
+          "smd_unweighted": 0.1227,
+          "smd_ipw": 0.004
+        },
+        {
+          "feature": "FACTOR12=V3",
+          "smd_unweighted": 0.1204,
+          "smd_ipw": 0.0091
+        }
+      ]
+    }
+  },
+  "causal_forest_details": {
+    "ate_churn": -0.0024882569217028385,
+    "ate_uplift": 0.0024882569217028385,
+    "ate_uplift_ci_lower": -0.024285341851497486,
+    "ate_uplift_ci_upper": 0.029261855694903173,
+    "causal_feature_importance": [
+      {
+        "feature": "PC45",
+        "importance": 0.055904240271467454
+      },
+      {
+        "feature": "FACTOR15=V9",
+        "importance": 0.04405010662027634
+      },
+      {
+        "feature": "PC40",
+        "importance": 0.0352583640805389
+      },
+      {
+        "feature": "PC131",
+        "importance": 0.018754579832585057
+      },
+      {
+        "feature": "PC47",
+        "importance": 0.017958543037284922
+      },
+      {
+        "feature": "PC109",
+        "importance": 0.016884750425034855
+      },
+      {
+        "feature": "PC53",
+        "importance": 0.016134986632893842
+      },
+      {
+        "feature": "PC101",
+        "importance": 0.014902811850382829
+      },
+      {
+        "feature": "PC132",
+        "importance": 0.014484418681105584
+      },
+      {
+        "feature": "PC119",
+        "importance": 0.014230968238863436
+      },
+      {
+        "feature": "PC130",
+        "importance": 0.013310332091778896
+      },
+      {
+        "feature": "PC5",
+        "importance": 0.012518473351486356
+      },
+      {
+        "feature": "PC31",
+        "importance": 0.012298902856998388
+      },
+      {
+        "feature": "PC84",
+        "importance": 0.01222555409362493
+      },
+      {
+        "feature": "PC92",
+        "importance": 0.011980307621127005
+      },
+      {
+        "feature": "PC148",
+        "importance": 0.01171760052830926
+      },
+      {
+        "feature": "PC39",
+        "importance": 0.011255085044064304
+      },
+      {
+        "feature": "PC46",
+        "importance": 0.010309564938115048
+      },
+      {
+        "feature": "PC93",
+        "importance": 0.010181099266755356
+      },
+      {
+        "feature": "PC51",
+        "importance": 0.010044097162902138
+      },
+      {
+        "feature": "PC97",
+        "importance": 0.009990978134085062
+      },
+      {
+        "feature": "PC159",
+        "importance": 0.009438868276656494
+      },
+      {
+        "feature": "PC135",
+        "importance": 0.00942378000856839
+      },
+      {
+        "feature": "PC76",
+        "importance": 0.009097088875138592
+      },
+      {
+        "feature": "PC128",
+        "importance": 0.009088696465704638
+      }
+    ]
+  },
+  "global_churn_shap": {
+    "explanation_scope": "predictive_churn_risk",
+    "disclaimer": "SHAP values below explain baseline churn probability P(Y=1|X), NOT causal treatment effects. High churn risk alone does not prove a retention call will reduce churn.",
+    "sample_size": 800,
+    "top_features": [
+      {
+        "feature": "FACTOR15=V9",
+        "mean_abs_shap": 1.258736543281198,
+        "mean_signed_shap": -0.40158617821089804,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC53",
+        "mean_abs_shap": 0.16386948968523707,
+        "mean_signed_shap": 0.017794166574502814,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC15",
+        "mean_abs_shap": 0.1507232403246165,
+        "mean_signed_shap": 0.009516237857791963,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC138",
+        "mean_abs_shap": 0.11490889846656646,
+        "mean_signed_shap": 0.02359579801705479,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC47",
+        "mean_abs_shap": 0.10761697273549835,
+        "mean_signed_shap": -0.007566469124815654,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC36",
+        "mean_abs_shap": 0.0984419883760609,
+        "mean_signed_shap": -0.009456120253386217,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC13",
+        "mean_abs_shap": 0.09165623933581286,
+        "mean_signed_shap": 0.018445355411007627,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC27",
+        "mean_abs_shap": 0.08981425092485656,
+        "mean_signed_shap": -0.013789574347080738,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC14",
+        "mean_abs_shap": 0.08520782279473987,
+        "mean_signed_shap": 0.015110509886796433,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC12",
+        "mean_abs_shap": 0.08501225010596453,
+        "mean_signed_shap": -0.027221324338507883,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC146",
+        "mean_abs_shap": 0.07779479943744383,
+        "mean_signed_shap": 0.00035638353087106693,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC49",
+        "mean_abs_shap": 0.07405233005388562,
+        "mean_signed_shap": 0.0065527401356508174,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC69",
+        "mean_abs_shap": 0.07315464022299484,
+        "mean_signed_shap": 0.0058582563352470906,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "FACTOR6=V19",
+        "mean_abs_shap": 0.07025454803147566,
+        "mean_signed_shap": 0.0024370309679314626,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC140",
+        "mean_abs_shap": 0.06966470716553566,
+        "mean_signed_shap": 0.03580535366193138,
+        "direction": "Increases Churn Risk"
+      },
+      {
+        "feature": "PC8",
+        "mean_abs_shap": 0.06789878240961036,
+        "mean_signed_shap": -0.005357593481262031,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC102",
+        "mean_abs_shap": 0.06636955595898833,
+        "mean_signed_shap": -0.00561594378776541,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "FACTOR15=V3",
+        "mean_abs_shap": 0.06354257820798372,
+        "mean_signed_shap": -0.011096475271418032,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC131",
+        "mean_abs_shap": 0.0618045760276426,
+        "mean_signed_shap": -0.00015841190352600863,
+        "direction": "Decreases Churn Risk"
+      },
+      {
+        "feature": "PC2",
+        "mean_abs_shap": 0.06166110620861035,
+        "mean_signed_shap": -0.013596001569116547,
+        "direction": "Decreases Churn Risk"
+      }
+    ]
+  },
+  "cate_explainability": {
+    "surrogate_r2": 0.3286007321430696,
+    "top_cate_drivers": [
+      {
+        "feature": "PC47",
+        "mean_abs_cate_shap": 0.000500487212743084,
+        "mean_signed_cate_shap": -5.678166835368289e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC45",
+        "mean_abs_cate_shap": 0.00040344626461027484,
+        "mean_signed_cate_shap": -2.263586454205465e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "FACTOR6=V19",
+        "mean_abs_cate_shap": 0.0002713062474549313,
+        "mean_signed_cate_shap": 0.00019055014419314405,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "FACTOR15=V9",
+        "mean_abs_cate_shap": 0.0002562173487243359,
+        "mean_signed_cate_shap": 4.020280112260928e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC40",
+        "mean_abs_cate_shap": 0.00025589709274363736,
+        "mean_signed_cate_shap": -7.274247932461162e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC1",
+        "mean_abs_cate_shap": 0.00025502458233338856,
+        "mean_signed_cate_shap": -5.833539673867592e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC53",
+        "mean_abs_cate_shap": 0.00016432754594561074,
+        "mean_signed_cate_shap": -1.4632817597868146e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC14",
+        "mean_abs_cate_shap": 0.00012231104666365843,
+        "mean_signed_cate_shap": 2.02395827738469e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC41",
+        "mean_abs_cate_shap": 0.00010957985115856496,
+        "mean_signed_cate_shap": 2.934482036709331e-06,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC111",
+        "mean_abs_cate_shap": 0.00010011791684398523,
+        "mean_signed_cate_shap": -1.9497363710300303e-06,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC12",
+        "mean_abs_cate_shap": 8.6530896114462e-05,
+        "mean_signed_cate_shap": 3.3741754297038636e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC131",
+        "mean_abs_cate_shap": 7.979593162145528e-05,
+        "mean_signed_cate_shap": -3.16851971156859e-05,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC24",
+        "mean_abs_cate_shap": 7.951635197378823e-05,
+        "mean_signed_cate_shap": 2.297734349540584e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC10",
+        "mean_abs_cate_shap": 6.924726587017372e-05,
+        "mean_signed_cate_shap": 1.0973110462804705e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC102",
+        "mean_abs_cate_shap": 6.623630178241502e-05,
+        "mean_signed_cate_shap": -9.505768167656183e-06,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC97",
+        "mean_abs_cate_shap": 6.59939596082041e-05,
+        "mean_signed_cate_shap": 1.613337757218712e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC155",
+        "mean_abs_cate_shap": 5.6227116204462864e-05,
+        "mean_signed_cate_shap": -3.4333593516610114e-06,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC30",
+        "mean_abs_cate_shap": 5.489204129231627e-05,
+        "mean_signed_cate_shap": 3.327482819953679e-05,
+        "direction": "Increases Retention Uplift"
+      },
+      {
+        "feature": "PC66",
+        "mean_abs_cate_shap": 5.4402057176129864e-05,
+        "mean_signed_cate_shap": -6.327352833503627e-06,
+        "direction": "Reduces Retention Uplift"
+      },
+      {
+        "feature": "PC36",
+        "mean_abs_cate_shap": 5.424870135011497e-05,
+        "mean_signed_cate_shap": -6.552611295008528e-06,
+        "direction": "Reduces Retention Uplift"
+      }
+    ]
+  },
+  "test_policy_comparison": {
+    "population_size": 2380,
+    "budget": 5000.0,
+    "intervention_cost": 15.0,
+    "customer_ltv": 350.0,
+    "max_affordable_customers": 333,
+    "simulation_disclaimer": "Economic figures (LTV, intervention cost, ROI) are configurable business simulations layered on observed Orange Belgium retention-call treatment effects; the dataset evaluates a single binary call intervention.",
+    "policies": {
+      "causal_uplift": {
+        "strategy": "causal_uplift",
+        "targeted_customers": 333,
+        "target_fraction": 0.13991596638655462,
+        "campaign_cost": 4995.0,
+        "simulated_incremental_retained": 3.547281546488321,
+        "simulated_revenue_protected": 1241.5485412709124,
+        "simulated_net_business_value": -3753.451458729088,
+        "simulated_roi_percent": -75.1441733479297,
+        "dr_policy_value": 0.9654142903020428,
+        "dr_gain_over_treat_none": 0.00044371693957279135,
+        "dr_empirical_incremental_retained": 1.0560463161832434
+      },
+      "churn_risk": {
+        "strategy": "churn_risk",
+        "targeted_customers": 333,
+        "target_fraction": 0.13991596638655462,
+        "campaign_cost": 4995.0,
+        "simulated_incremental_retained": 1.2168234015719115,
+        "simulated_revenue_protected": 425.88819055016904,
+        "simulated_net_business_value": -4569.111809449831,
+        "simulated_roi_percent": -91.4737098988955,
+        "dr_policy_value": 0.96339849263254,
+        "dr_gain_over_treat_none": -0.001572080729930092,
+        "dr_empirical_incremental_retained": -3.741552137233619
+      },
+      "random": {
+        "strategy": "random",
+        "targeted_customers": 333,
+        "target_fraction": 0.13991596638655462,
+        "campaign_cost": 4995.0,
+        "simulated_incremental_retained": 0.7569246511835294,
+        "simulated_revenue_protected": 264.9236279142353,
+        "simulated_net_business_value": -4730.076372085765,
+        "simulated_roi_percent": -94.69622366538067,
+        "dr_policy_value": 0.963728866250095,
+        "dr_gain_over_treat_none": -0.0012417071123750345,
+        "dr_empirical_incremental_retained": -2.955262927452582
+      }
+    }
+  },
+  "research_experiments": {
+    "sensitivity": {
+      "propensity_clip_sensitivity": [
+        {
+          "clip_threshold": 0.01,
+          "dr_policy_value": 0.970961,
+          "dr_gain_over_none": 0.005991,
+          "target_rate": 0.7181
+        },
+        {
+          "clip_threshold": 0.05,
+          "dr_policy_value": 0.970961,
+          "dr_gain_over_none": 0.005991,
+          "target_rate": 0.7181
+        },
+        {
+          "clip_threshold": 0.1,
+          "dr_policy_value": 0.970844,
+          "dr_gain_over_none": 0.00609,
+          "target_rate": 0.7181
+        },
+        {
+          "clip_threshold": 0.15,
+          "dr_policy_value": 0.970497,
+          "dr_gain_over_none": 0.006293,
+          "target_rate": 0.7181
+        }
+      ],
+      "uplift_threshold_sensitivity": [
+        {
+          "uplift_threshold": 0.0,
+          "targeted_fraction": 0.7181,
+          "dr_policy_value": 0.970961,
+          "dr_gain_over_none": 0.005991,
+          "high_confidence_share": 0.0168
+        },
+        {
+          "uplift_threshold": 0.0025,
+          "targeted_fraction": 0.463,
+          "dr_policy_value": 0.971842,
+          "dr_gain_over_none": 0.006872,
+          "high_confidence_share": 0.0168
+        },
+        {
+          "uplift_threshold": 0.005,
+          "targeted_fraction": 0.2441,
+          "dr_policy_value": 0.966292,
+          "dr_gain_over_none": 0.001322,
+          "high_confidence_share": 0.0168
+        },
+        {
+          "uplift_threshold": 0.01,
+          "targeted_fraction": 0.0681,
+          "dr_policy_value": 0.962822,
+          "dr_gain_over_none": -0.002148,
+          "high_confidence_share": 0.0168
+        },
+        {
+          "uplift_threshold": 0.015,
+          "targeted_fraction": 0.0147,
+          "dr_policy_value": 0.964758,
+          "dr_gain_over_none": -0.000213,
+          "high_confidence_share": 0.0168
+        }
+      ]
+    },
+    "ablation": [
+      {
+        "variant": "Full Active Features (PC + Factor)",
+        "num_input_features": 176,
+        "test_qini_coefficient": 0.001533,
+        "test_auuc": 0.0033,
+        "test_uplift_at_20": 0.02174,
+        "test_ate_uplift": 0.00111
+      },
+      {
+        "variant": "PCA Components Only (PC1-PC159)",
+        "num_input_features": 159,
+        "test_qini_coefficient": -0.001601,
+        "test_auuc": -0.0009,
+        "test_uplift_at_20": -0.0056,
+        "test_ate_uplift": 0.00249
+      },
+      {
+        "variant": "Categorical Factors Only",
+        "num_input_features": 17,
+        "test_qini_coefficient": -0.000746,
+        "test_auuc": 0.0003,
+        "test_uplift_at_20": 0.00843,
+        "test_ate_uplift": 0.00279
+      }
+    ],
+    "stability": {
+      "seed_runs": [
+        {
+          "seed": 42,
+          "ate_uplift": 0.00111,
+          "qini_coefficient": 0.001533,
+          "auuc": 0.0033,
+          "uplift_at_20": 0.02174
+        },
+        {
+          "seed": 101,
+          "ate_uplift": 0.001497,
+          "qini_coefficient": -0.001136,
+          "auuc": -0.0002,
+          "uplift_at_20": 0.00772
+        },
+        {
+          "seed": 202,
+          "ate_uplift": 0.003713,
+          "qini_coefficient": -0.002044,
+          "auuc": -0.0014,
+          "uplift_at_20": 0.0234
+        }
+      ],
+      "ate_mean": 0.002106,
+      "ate_std": 0.001147,
+      "qini_mean": -0.000549,
+      "qini_std": 0.001518,
+      "top20_jaccard_overlap_mean": 0.2006
+    }
+  },
+  "monitoring_baseline": {
+    "retrain_status": "Healthy",
+    "summary": {
+      "features_checked": 20,
+      "critical_drift_features": 0,
+      "moderate_drift_features": 0,
+      "prediction_psi": 0.04538,
+      "uplift_psi": 0.04172,
+      "ref_treatment_rate": 0.75736,
+      "cur_treatment_rate": 0.75756,
+      "ref_churn_rate": 0.03426,
+      "cur_churn_rate": 0.03445
+    },
+    "feature_drift": [
+      {
+        "feature": "PC6",
+        "psi": 0.00813,
+        "ks_statistic": 0.02143,
+        "ks_p_value": 0.34048,
+        "ref_mean": 0.0016,
+        "cur_mean": -0.0065,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC15",
+        "psi": 0.00748,
+        "ks_statistic": 0.01778,
+        "ks_p_value": 0.57658,
+        "ref_mean": -0.0026,
+        "cur_mean": 0.0103,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC3",
+        "psi": 0.00582,
+        "ks_statistic": 0.02417,
+        "ks_p_value": 0.21168,
+        "ref_mean": -0.0254,
+        "cur_mean": 0.1014,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC18",
+        "psi": 0.00572,
+        "ks_statistic": 0.02964,
+        "ks_p_value": 0.06889,
+        "ref_mean": 0.0052,
+        "cur_mean": -0.0209,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC19",
+        "psi": 0.00565,
+        "ks_statistic": 0.02289,
+        "ks_p_value": 0.26627,
+        "ref_mean": 0.0122,
+        "cur_mean": -0.0486,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC20",
+        "psi": 0.00513,
+        "ks_statistic": 0.0183,
+        "ks_p_value": 0.53956,
+        "ref_mean": -0.002,
+        "cur_mean": 0.008,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC1",
+        "psi": 0.00508,
+        "ks_statistic": 0.01969,
+        "ks_p_value": 0.44488,
+        "ref_mean": -0.0089,
+        "cur_mean": 0.0356,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC9",
+        "psi": 0.00479,
+        "ks_statistic": 0.01366,
+        "ks_p_value": 0.86347,
+        "ref_mean": 0.0095,
+        "cur_mean": -0.0382,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC8",
+        "psi": 0.00444,
+        "ks_statistic": 0.01568,
+        "ks_p_value": 0.7303,
+        "ref_mean": -0.0035,
+        "cur_mean": 0.014,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC14",
+        "psi": 0.00409,
+        "ks_statistic": 0.01112,
+        "ks_p_value": 0.97015,
+        "ref_mean": -0.0014,
+        "cur_mean": 0.0057,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC2",
+        "psi": 0.00392,
+        "ks_statistic": 0.0219,
+        "ks_p_value": 0.31508,
+        "ref_mean": 0.0056,
+        "cur_mean": -0.0226,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC16",
+        "psi": 0.00372,
+        "ks_statistic": 0.02087,
+        "ks_p_value": 0.37232,
+        "ref_mean": 0.0002,
+        "cur_mean": -0.0007,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC13",
+        "psi": 0.00365,
+        "ks_statistic": 0.01394,
+        "ks_p_value": 0.8467,
+        "ref_mean": -0.0101,
+        "cur_mean": 0.0403,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC4",
+        "psi": 0.00361,
+        "ks_statistic": 0.01626,
+        "ks_p_value": 0.68771,
+        "ref_mean": -0.0141,
+        "cur_mean": 0.0563,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC17",
+        "psi": 0.00324,
+        "ks_statistic": 0.01722,
+        "ks_p_value": 0.61746,
+        "ref_mean": -0.0033,
+        "cur_mean": 0.0131,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC12",
+        "psi": 0.00268,
+        "ks_statistic": 0.01298,
+        "ks_p_value": 0.90005,
+        "ref_mean": -0.0005,
+        "cur_mean": 0.0018,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC10",
+        "psi": 0.00263,
+        "ks_statistic": 0.01662,
+        "ks_p_value": 0.66113,
+        "ref_mean": -0.0022,
+        "cur_mean": 0.0088,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC11",
+        "psi": 0.00212,
+        "ks_statistic": 0.0224,
+        "ks_p_value": 0.28971,
+        "ref_mean": 0.009,
+        "cur_mean": -0.0361,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC5",
+        "psi": 0.0019,
+        "ks_statistic": 0.01858,
+        "ks_p_value": 0.51983,
+        "ref_mean": 0.0037,
+        "cur_mean": -0.0147,
+        "status": "Stable"
+      },
+      {
+        "feature": "PC7",
+        "psi": 0.00013,
+        "ks_statistic": 0.00995,
+        "ks_p_value": 0.99059,
+        "ref_mean": -0.001,
+        "cur_mean": 0.004,
+        "status": "Stable"
+      }
+    ],
+    "recommendations": [
+      "Covariate, propensity, and CATE distributions remain stable within PSI < 0.10 thresholds."
+    ]
+  }
+}

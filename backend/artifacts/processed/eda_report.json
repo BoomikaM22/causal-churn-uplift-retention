@@ -1,0 +1,140 @@
+{
+  "validation": {
+    "row_count": 11896,
+    "column_count": 180,
+    "feature_count": 178,
+    "active_feature_count": 176,
+    "missing_total": 0,
+    "missing_by_column": {},
+    "duplicate_rows": 0,
+    "constant_columns": [
+      "PC160",
+      "FACTOR3"
+    ],
+    "treatment_counts": {
+      "1": 9010,
+      "0": 2886
+    },
+    "outcome_counts": {
+      "0": 11488,
+      "1": 408
+    },
+    "contingency": {
+      "t0_y0": 2781,
+      "t0_y1": 105,
+      "t1_y0": 8707,
+      "t1_y1": 303
+    },
+    "treatment_rate": 0.7573974445191661,
+    "churn_rate": 0.03429724277067922,
+    "control_churn_rate": 0.036382536382536385,
+    "treated_churn_rate": 0.03362930077691454,
+    "naive_ate_churn": -0.002753235605621844,
+    "naive_retention_uplift": 0.002753235605621844,
+    "first_half_treatment_rate": 0.6815736381977135,
+    "second_half_treatment_rate": 0.8332212508406187,
+    "extreme_outlier_rows": 717,
+    "valid": true,
+    "warnings": [
+      "Zero/near-zero variance columns excluded from modeling: ['PC160', 'FACTOR3']",
+      "Row-order wave drift detected in treatment rate (0.682 vs 0.833); shuffled joint (t, y) stratification enforced.",
+      "717 records have extreme PC outliers (|z| > 8); RobustScaler recommended."
+    ]
+  },
+  "split_counts": {
+    "train": 7137,
+    "test": 2380,
+    "val": 2379
+  },
+  "top_10_pc_summary": {
+    "PC1": {
+      "mean": -0.0,
+      "std": 4.2679,
+      "min": -5.8557,
+      "50%": -0.7685,
+      "max": 220.6289
+    },
+    "PC2": {
+      "mean": 0.0,
+      "std": 3.5925,
+      "min": -244.3104,
+      "50%": -0.2266,
+      "max": 12.5982
+    },
+    "PC3": {
+      "mean": -0.0,
+      "std": 3.0506,
+      "min": -46.0099,
+      "50%": 0.2776,
+      "max": 20.6691
+    },
+    "PC4": {
+      "mean": 0.0,
+      "std": 2.5034,
+      "min": -26.0088,
+      "50%": -0.1214,
+      "max": 51.8105
+    },
+    "PC5": {
+      "mean": 0.0,
+      "std": 2.3194,
+      "min": -30.4973,
+      "50%": 0.1406,
+      "max": 10.4584
+    },
+    "PC6": {
+      "mean": 0.0,
+      "std": 2.1953,
+      "min": -26.9247,
+      "50%": -0.1315,
+      "max": 20.8298
+    },
+    "PC7": {
+      "mean": -0.0,
+      "std": 2.1051,
+      "min": -26.7297,
+      "50%": -0.0081,
+      "max": 46.9251
+    },
+    "PC8": {
+      "mean": -0.0,
+      "std": 1.9191,
+      "min": -23.5672,
+      "50%": 0.2332,
+      "max": 23.1207
+    },
+    "PC9": {
+      "mean": 0.0,
+      "std": 1.9056,
+      "min": -17.121,
+      "50%": -0.0588,
+      "max": 13.337
+    },
+    "PC10": {
+      "mean": 0.0,
+      "std": 1.8424,
+      "min": -6.9968,
+      "50%": -0.2421,
+      "max": 13.973
+    }
+  },
+  "factor_cardinality": {
+    "FACTOR1": 18,
+    "FACTOR2": 12,
+    "FACTOR4": 20,
+    "FACTOR5": 4,
+    "FACTOR6": 20,
+    "FACTOR7": 3,
+    "FACTOR8": 2,
+    "FACTOR9": 4,
+    "FACTOR10": 4,
+    "FACTOR11": 3,
+    "FACTOR12": 3,
+    "FACTOR13": 12,
+    "FACTOR14": 20,
+    "FACTOR15": 20,
+    "FACTOR16": 17,
+    "FACTOR17": 6,
+    "FACTOR18": 7
+  }
+}
